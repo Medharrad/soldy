@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Two bars widget, Win colours</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Win palette sampled from the app's own icons: mint #00E696, purple #952D98, warning pink #FF729D.
+   Layout idea: one widget, two skins (dark / light), every state it can be in. */
+:root{
+  --page:#efecee; --ink:#241127; --muted:#6a5a6d; --line:#dcd4de; --panel:#fbf9fb;
+  --mint:#00e696; --purple:#952d98; --pink:#ff729d;
+  --display:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;
+  --body:'DM Sans','Helvetica Neue',Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--page);color:var(--ink);font-family:var(--body)}
+body{padding:24px 16px 56px}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(26px,5vw,36px);letter-spacing:-.02em}
+.lead{margin-top:8px;color:var(--muted);max-width:62ch;line-height:1.5}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 24px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:3px}
+.seg button{border:0;background:none;font:inherit;font-size:14px;padding:0 16px;border-radius:999px;cursor:pointer;color:var(--muted);min-height:44px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+button:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px}
+.opt{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.opt.picked{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.opt h2{font-family:var(--display);font-size:20px}
+.opt p.d{font-size:14px;color:var(--muted);line-height:1.45}
+.stage{border-radius:14px;padding:26px 14px;display:flex;align-items:center;justify-content:center;min-height:230px}
+.sd{background:linear-gradient(165deg,#3b2a58,#0e0a18 78%)}
+.sl{background:linear-gradient(165deg,#d9cfe6,#8a8fa3 85%)}
+.choose{align-self:flex-start;border:1.5px solid var(--ink);background:none;font:inherit;font-weight:700;font-size:14px;border-radius:999px;padding:0 20px;min-height:44px;cursor:pointer;color:var(--ink)}
+.choose:hover,.picked .choose{background:var(--ink);color:#fff}
+.note{font-size:13px;color:var(--muted)}
+
+/* ---- the widget ---- */
+.w{--bg:#1d0d21;--fg:#f7eef8;--sub:#b9a3bd;--track:#3a2540;--data:var(--mint);--calls:#d88de0;--btn:var(--mint);--btnfg:#1d0d21;--edge:rgba(255,255,255,.07);
+  width:100%;max-width:360px;aspect-ratio:2/1;border-radius:28px;position:relative;overflow:hidden;
+  background:var(--bg);color:var(--fg);box-shadow:inset 0 0 0 1px var(--edge),0 10px 28px rgba(0,0,0,.35);
+  padding:16px 16px 12px 18px;display:flex;flex-direction:column;justify-content:space-between;font-variant-numeric:tabular-nums}
+.w.light{--bg:#fdfbfd;--fg:#241127;--sub:#6a5a6d;--track:#ece2ee;--data:var(--purple);--calls:#00a96e;--btn:var(--purple);--btnfg:#fff;--edge:rgba(36,17,39,.06)}
+.w .row .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-right:44px}
+.w .k{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--sub);display:flex;align-items:center;gap:6px}
+.w .k i{width:8px;height:8px;border-radius:50%;background:var(--data);display:inline-block}
+.w .calls .k i{background:var(--calls)}
+.w .of{font-size:11.5px;color:var(--sub)}
+.w .line{display:flex;align-items:baseline;gap:10px;margin-top:2px}
+.w .v{font-family:var(--display);font-weight:700;font-size:34px;letter-spacing:-.035em;line-height:1}
+.w .v small{font-size:14px;font-weight:500;color:var(--sub);margin-left:3px;letter-spacing:0}
+.w .pct{margin-left:auto;font-size:12px;font-weight:700;color:var(--sub)}
+.w .track{height:10px;border-radius:5px;background:var(--track);margin-top:7px;position:relative;overflow:hidden}
+.w .fill{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--data);transition:width .6s cubic-bezier(.3,.7,.2,1),background .3s}
+.w .calls .fill{background:var(--calls)}
+.w .tick{position:absolute;top:0;bottom:0;width:2px;background:var(--bg);opacity:.9}
+.w .foot{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--sub);min-height:14px}
+.w .foot .live{width:6px;height:6px;border-radius:50%;background:var(--data)}
+.w.low .data .fill{background:var(--pink)}
+.w.low .data .k i,.w.low .foot .live{background:var(--pink)}
+.w.low .data .v{color:var(--pink)}
+.w.light.low .data .v{color:#d6366f}
+.w .warn{display:none;color:var(--pink);font-weight:700}
+.w.light .warn{color:#d6366f}
+.w.low .warn{display:inline}
+.rf{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:var(--btn);color:var(--btnfg)}
+.rf:active{transform:scale(.94)}
+.rf svg{width:20px;height:20px}
+.w.busy .rf svg{animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.w.busy .v,.w.busy .pct{opacity:.55}
+.w.busy .foot .live{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.w .gate{display:none;position:absolute;inset:0;background:var(--bg);flex-direction:column;justify-content:center;gap:10px;padding:18px 20px}
+.w .gate b{font-family:var(--display);font-size:20px;letter-spacing:-.02em}
+.w .gate span{font-size:13px;color:var(--sub);max-width:30ch;line-height:1.4}
+.w .gate button{align-self:flex-start;border:0;border-radius:999px;background:var(--btn);color:var(--btnfg);font:inherit;font-weight:700;font-size:14px;padding:0 18px;min-height:44px;cursor:pointer}
+.w.auth .gate{display:flex}
+@media (prefers-reduced-motion:reduce){.w .fill{transition:none}.w.busy .rf svg,.w.busy .foot .live{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Two bars, in Win's colours</h1>
+  <p class="lead">One widget, two skins. Dark is the one I'd pick for most wallpapers; light for bright ones. Try each state to see how it behaves.</p>
+
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Widget state">
+      <button type="button" data-st="normal" aria-pressed="true">Normal</button>
+      <button type="button" data-st="low" aria-pressed="false">Low data</button>
+      <button type="button" data-st="busy" aria-pressed="false">Refreshing</button>
+      <button type="button" data-st="auth" aria-pressed="false">Sign-in needed</button>
+    </div>
+    <span class="note" id="picknote">Pick a skin below.</span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<template id="tpl">
+<div class="w {{skin}}">
+  <div class="row data">
+    <div class="top"><span class="k"><i></i>Internet <span class="warn">· running low</span></span><span class="of">of 60 GB</span></div>
+    <div class="line"><div class="v"><span data-gb>52.7</span><small>GB</small></div><span class="pct" data-pct-data>88%</span></div>
+    <div class="track"><div class="fill" data-bar="data"></div><span class="tick" style="left:25%"></span><span class="tick" style="left:50%"></span><span class="tick" style="left:75%"></span></div>
+  </div>
+  <div class="row calls">
+    <div class="top"><span class="k"><i></i>Calls</span><span class="of">of 60 min</span></div>
+    <div class="line"><div class="v"><span data-min>41</span><small>min</small></div><span class="pct" data-pct-min>69%</span></div>
+    <div class="track"><div class="fill" data-bar="min"></div><span class="tick" style="left:25%"></span><span class="tick" style="left:50%"></span><span class="tick" style="left:75%"></span></div>
+  </div>
+  <div class="foot"><span class="live"></span><span data-foot>Updated <span data-time>14:58</span></span></div>
+  <button class="rf" type="button" aria-label="Refresh balance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></button>
+  <div class="gate"><b>Sign in to Win</b><span>Your session ended. Open the Win app once and this widget picks it up again.</span><button type="button">Open Win</button></div>
+</div>
+</template>
+
+<script>
+(function(){
+  var DATA={normal:{gb:52.7,min:41},low:{gb:6.2,min:12}};
+  var TOT={gb:60,min:60}, st='normal', last='14:58';
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var skins=[
+    {k:'dark',name:'Dark',stage:'sd',note:'Deep purple card, mint data bar, lilac calls bar. Pink replaces mint when data is low, as in the Win app.',pick:'A'},
+    {k:'light',name:'Light',stage:'sl',note:'White card, purple data bar, green calls bar. Reads best in sunlight and on pale wallpapers.',pick:'B'}
+  ];
+  var tpl=$('#tpl').innerHTML, grid=$('#grid');
+  skins.forEach(function(s){
+    var sec=document.createElement('section'); sec.className='opt'; sec.id='opt-'+s.k;
+    sec.innerHTML='<h2>'+s.pick+'. '+s.name+'</h2><div class="stage '+s.stage+'">'+tpl.replace('{{skin}}',s.k==='light'?'light':'')+'</div><p class="d">'+s.note+'</p><button class="choose" type="button" data-pick="'+s.pick+'">Choose '+s.pick+'</button>';
+    grid.appendChild(sec);
+  });
+  function hhmm(d){return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+  function render(){
+    var d=DATA[st==='low'?'low':'normal'];
+    var f={data:d.gb/TOT.gb,min:d.min/TOT.min};
+    $$('.w').forEach(function(w){
+      w.classList.toggle('low',st==='low');
+      w.classList.toggle('busy',st==='busy');
+      w.classList.toggle('auth',st==='auth');
+      $('[data-gb]',w).textContent=d.gb.toFixed(1);
+      $('[data-min]',w).textContent=d.min;
+      $('[data-pct-data]',w).textContent=Math.round(f.data*100)+'%';
+      $('[data-pct-min]',w).textContent=Math.round(f.min*100)+'%';
+      $$('[data-bar]',w).forEach(function(b){b.style.width=(f[b.getAttribute('data-bar')]*100)+'%'});
+      $('[data-foot]',w).innerHTML=st==='busy'?'Updating…':'Updated <span data-time>'+last+'</span>';
+    });
+  }
+  $$('[data-st]').forEach(function(b){b.addEventListener('click',function(){
+    st=b.getAttribute('data-st');
+    $$('[data-st]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    render();
+  })});
+  grid.addEventListener('click',function(e){
+    var rf=e.target.closest('.rf'); if(rf){
+      var prev=st; st='busy'; render();
+      setTimeout(function(){last=hhmm(new Date()); st=prev==='busy'?'normal':prev;
+        $$('[data-st]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-st')===st)});
+        render();},1100);
+      return;
+    }
+    var c=e.target.closest('.choose'); if(c){
+      var k=c.getAttribute('data-pick');
+      $$('.opt').forEach(function(o){o.classList.remove('picked')});
+      c.closest('.opt').classList.add('picked');
+      $('#picknote').textContent='You picked '+k+'.';
+      try{localStorage.setItem('twoBarsPick',k)}catch(_){}
+    }
+  });
+  try{var k=localStorage.getItem('twoBarsPick');if(k){var b=$('[data-pick="'+k+'"]');if(b){b.closest('.opt').classList.add('picked');$('#picknote').textContent='You picked '+k+'.';}}}catch(_){}
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Inwi balance app design</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Win palette (from the Win app's icons): mint #00E696, purple #952D98, pink #FF729D.
+   Layout idea: three phone screens side by side (sign in, home, how-to), light/dark switch on top. */
+:root{
+  --desk:#e9e5ea; --deskInk:#241127; --deskSub:#5f5263;
+  --page:#f6f1f7; --card:#ffffff; --fg:#1e0b21; --sub:#5a4a5e; --line:#e3d7e6; --track:#ece2ee;
+  --data:#952d98; --calls:#00a96e; --btn:#952d98; --btnfg:#ffffff; --soft:#f0e6f2; --low:#d6366f; --ok:#00a96e;
+  --display:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;
+  --body:'DM Sans','Helvetica Neue',Arial,sans-serif;
+  color-scheme:light;
+}
+.dark{
+  --page:#12060f; --card:#1d0d21; --fg:#ffffff; --sub:#cbb9cf; --line:#3a2540; --track:#3a2540;
+  --data:#00e696; --calls:#d88de0; --btn:#00e696; --btnfg:#1d0d21; --soft:#2a1630; --low:#ff729d; --ok:#00e696;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--desk);color:var(--deskInk);font-family:var(--body)}
+body{padding:28px 16px 56px}
+.wrap{max-width:1200px;margin:0 auto}
+h1{font-family:var(--display);font-size:clamp(26px,4.5vw,36px);letter-spacing:-.02em}
+.lead{color:var(--deskSub);margin-top:8px;max-width:64ch;line-height:1.5}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 28px}
+.seg{display:inline-flex;border:1px solid #d6cdd9;border-radius:999px;background:#fbf9fb;padding:3px}
+.seg button{border:0;background:none;font:inherit;font-size:14px;padding:0 18px;min-height:44px;border-radius:999px;cursor:pointer;color:var(--deskSub)}
+.seg button[aria-pressed="true"]{background:var(--deskInk);color:#fff}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #952d98;outline-offset:2px}
+
+.row{display:flex;gap:28px;overflow-x:auto;padding:4px 4px 20px;scroll-snap-type:x mandatory}
+.screen{flex:0 0 auto;scroll-snap-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.cap{font-size:13px;font-weight:700;color:var(--deskSub);letter-spacing:.04em;text-transform:uppercase}
+.phone{width:340px;height:720px;border-radius:44px;background:#0b0610;padding:10px;box-shadow:0 30px 60px -20px rgba(36,17,39,.45)}
+.scr{width:100%;height:100%;border-radius:35px;background:var(--page);color:var(--fg);overflow:hidden;display:flex;flex-direction:column;position:relative}
+.sb{height:34px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:12px;font-weight:700;color:var(--fg)}
+.sb i{width:16px;height:8px;border-radius:2px;border:1.5px solid currentColor;display:inline-block}
+.body{flex:1;overflow-y:auto;padding:12px 20px 24px;display:flex;flex-direction:column;gap:16px;scrollbar-width:none}
+.body::-webkit-scrollbar{display:none}
+.num{font-variant-numeric:tabular-nums}
+
+/* shared bits */
+.top{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+.mark{width:30px;height:30px;border-radius:9px;background:#952d98;position:relative;flex:none}
+.mark:before{content:"";position:absolute;left:6px;right:10px;top:9px;height:4px;border-radius:2px;background:#fff}
+.mark:after{content:"";position:absolute;left:6px;right:6px;bottom:8px;height:4px;border-radius:2px;background:#00e696}
+.av{width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--fg);display:grid;place-items:center;font-weight:700;font-size:14px;border:0;cursor:pointer}
+.btn{border:0;border-radius:26px;min-height:52px;width:100%;font:inherit;font-weight:700;font-size:16px;background:var(--btn);color:var(--btnfg);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.btn:active{transform:scale(.985)}
+.ghost{background:transparent;color:var(--fg);border:1.5px solid var(--line);font-weight:500}
+.danger{color:var(--low)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+.k{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.02em}
+.small{font-size:12.5px;color:var(--sub);line-height:1.45}
+h2{font-family:var(--display);font-weight:700;letter-spacing:-.02em}
+
+/* sign in */
+.hero{padding-top:28px;display:flex;flex-direction:column;gap:12px}
+.hero h2{font-size:34px;line-height:1.05}
+.hero p{color:var(--sub);font-size:15px;line-height:1.5}
+.preview{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.preview .pv{flex:1;display:flex;flex-direction:column;gap:6px}
+.pvb{height:6px;border-radius:3px;background:var(--track);overflow:hidden}
+.pvb b{display:block;height:100%;background:var(--data);border-radius:3px}
+.pvb.c b{background:var(--calls)}
+.pvn{font-family:var(--display);font-weight:700;font-size:18px}
+.pvn small{font-family:var(--body);font-size:11px;color:var(--sub);font-weight:500;margin-left:3px}
+label{font-size:14px;font-weight:700;display:block;margin-bottom:6px}
+.field{position:relative}
+input{width:100%;height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:16px;padding:0 16px}
+input:focus{border:2px solid var(--btn);outline:none;padding:0 15px}
+.eye{position:absolute;right:6px;top:4px;width:44px;height:44px;border:0;background:none;color:var(--sub);cursor:pointer;display:grid;place-items:center}
+.lock{display:flex;gap:10px;align-items:flex-start}
+.lock svg{flex:none;margin-top:1px;color:var(--ok)}
+
+/* home */
+.bal{display:flex;flex-direction:column;gap:18px}
+.line .t{display:flex;justify-content:space-between;align-items:baseline}
+.big{font-family:var(--display);font-weight:700;font-size:44px;letter-spacing:-.04em;line-height:1}
+.big small{font-family:var(--body);font-size:16px;font-weight:500;color:var(--sub);margin-left:4px;letter-spacing:0}
+.mid{font-family:var(--display);font-weight:700;font-size:30px;letter-spacing:-.03em;line-height:1}
+.mid small{font-family:var(--body);font-size:14px;font-weight:500;color:var(--sub);margin-left:3px}
+.of{font-size:12.5px;color:var(--sub)}
+.track{height:10px;border-radius:5px;background:var(--track);margin-top:10px;overflow:hidden}
+.track b{display:block;height:100%;border-radius:5px;background:var(--data);transition:width .6s cubic-bezier(.3,.7,.2,1)}
+.calls .track b{background:var(--calls)}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--sub);padding-top:4px;border-top:1px solid var(--line);margin-top:2px;padding-top:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block;margin-right:6px}
+.spin svg{animation:sp .9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;color:var(--fg);cursor:pointer;min-height:96px}
+.tile b{font-size:14px}
+.tile span{font-size:12px;color:var(--sub);line-height:1.35}
+.tile .ic{width:30px;height:30px;border-radius:9px;background:var(--soft);display:grid;place-items:center;color:var(--data)}
+.state{font-size:11px;font-weight:700;color:var(--ok)}
+
+/* how-to */
+.back{display:flex;align-items:center;gap:8px;font-weight:700}
+.back button{width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);color:var(--fg);display:grid;place-items:center;cursor:pointer}
+.steps{display:flex;flex-direction:column;gap:12px;counter-reset:s}
+.step{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start}
+.step .n{width:30px;height:30px;border-radius:50%;background:var(--btn);color:var(--btnfg);display:grid;place-items:center;font-weight:700;font-size:14px}
+.step b{display:block;font-size:15px;margin-bottom:3px}
+.step p{font-size:13px;color:var(--sub);line-height:1.45}
+.mini{margin-top:10px;border-radius:16px;background:linear-gradient(160deg,#5b3d6a,#1a1020);padding:12px}
+.mw{border-radius:14px;background:rgba(29,13,33,.82);padding:9px 10px;display:flex;gap:8px;align-items:center;color:#fff}
+.mw .r{flex:1;display:flex;flex-direction:column;gap:5px}
+.mw .n2{font-family:var(--display);font-weight:700;font-size:15px}
+.mw .n2 small{font-size:9px;color:#cbb9cf;font-family:var(--body);margin-left:2px}
+.mw .b2{height:4px;border-radius:2px;background:#3a2540;overflow:hidden}
+.mw .b2 i{display:block;height:100%;background:#00e696}
+.mw .b2.c i{background:#d88de0}
+.mw .rb{width:26px;height:26px;border-radius:50%;background:#00e696;flex:none}
+details{border:1px solid var(--line);border-radius:16px;background:var(--card)}
+summary{list-style:none;cursor:pointer;padding:14px 44px 14px 16px;font-weight:700;font-size:14px;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:16px;top:11px;font-size:20px;color:var(--sub);font-weight:400}
+details[open] summary:after{content:"–"}
+details p{padding:0 16px 14px;font-size:13px;color:var(--sub);line-height:1.5}
+.faq{display:flex;flex-direction:column;gap:8px}
+@media (prefers-reduced-motion:reduce){.spin svg{animation:none}.track b{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Inwi balance, app screens</h1>
+  <p class="lead">Three screens: sign in, home, and how to add the widget. Same Win colours as the widget, following the phone's light or dark theme. The buttons work: refresh, show password, the FAQ.</p>
+
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Theme">
+      <button type="button" data-th="light" aria-pressed="true">Light</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+
+  <div class="row" id="row">
+    <!-- 1 sign in -->
+    <div class="screen">
+      <span class="cap">1 · Sign in</span>
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>15:30</span><i></i></div>
+        <div class="body">
+          <div class="brand"><span class="mark"></span>Inwi balance</div>
+          <div class="hero">
+            <h2>Your balance, right on the home screen.</h2>
+            <p>Sign in with your Win account once. The widget shows the internet and call minutes you have left and updates itself every 15 minutes.</p>
+          </div>
+          <div class="preview" aria-hidden="true">
+            <div class="pv"><span class="pvn num">52.7<small>GB internet</small></span><span class="pvb"><b style="width:88%"></b></span></div>
+            <div class="pv"><span class="pvn num">41<small>min calls</small></span><span class="pvb c"><b style="width:69%"></b></span></div>
+          </div>
+          <form class="body" style="padding:0;gap:14px;overflow:visible" onsubmit="event.preventDefault()">
+            <div><label for="em">Email</label><input id="em" type="email" placeholder="you@example.com" autocomplete="email"></div>
+            <div><label for="pw">Password</label><div class="field"><input id="pw" type="password" autocomplete="current-password" value="password1"><button type="button" class="eye" id="eye" aria-label="Show password"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+            <button class="btn" type="submit">Sign in</button>
+          </form>
+          <div class="lock small"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Your password is encrypted on this phone and only ever sent to inwi. Use the same email and password as the Win app.</span></div>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- 2 home -->
+    <div class="screen">
+      <span class="cap">2 · Home</span>
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>15:30</span><i></i></div>
+        <div class="body">
+          <div class="top">
+            <div class="brand"><span class="mark"></span>Inwi balance</div>
+            <button class="av" type="button" aria-label="Account">M</button>
+          </div>
+
+          <section class="card bal" aria-label="Balance">
+            <div class="line">
+              <div class="t"><span class="k">Internet left</span><span class="of num">88%</span></div>
+              <div class="big num" style="margin-top:6px"><span id="gb">52.7</span><small>GB</small></div>
+              <div class="track"><b id="gbBar" style="width:88%"></b></div>
+              <div class="of num" style="margin-top:6px">of 60 GB</div>
+            </div>
+            <div class="line calls">
+              <div class="t"><span class="k">Calls left</span><span class="of num">69%</span></div>
+              <div class="mid num" style="margin-top:6px">41<small>min</small></div>
+              <div class="track"><b style="width:69%"></b></div>
+              <div class="of num" style="margin-top:6px">of 60 min</div>
+            </div>
+            <div class="meta num"><span><span class="dot"></span><span id="upd">Updated 15:30</span></span><span>Next ~15:45</span></div>
+          </section>
+
+          <button class="btn" type="button" id="refresh"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg><span>Refresh now</span></button>
+
+          <div class="tiles">
+            <button class="tile" type="button"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/></svg></span><b>Widget</b><span class="state">On your home screen</span></button>
+            <button class="tile" type="button"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg></span><b>How it works</b><span>Adding the widget, updates, privacy</span></button>
+          </div>
+
+          <div class="card" style="padding:14px 16px;display:flex;flex-direction:column;gap:4px">
+            <span class="k">Auto-refresh</span>
+            <span class="small">Every 15 minutes, also when the phone is locked. Android doesn't allow shorter background updates.</span>
+          </div>
+
+          <button class="btn ghost danger" type="button">Sign out</button>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- 3 how to -->
+    <div class="screen">
+      <span class="cap">3 · How it works</span>
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>15:30</span><i></i></div>
+        <div class="body">
+          <div class="back"><button type="button" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg></button>How it works</div>
+
+          <div class="steps">
+            <div class="step"><span class="n">1</span><div><b>Add the widget</b><p>Tap <strong>Add widget</strong> on the home screen of this app, or long-press your home screen, open Widgets and pick Inwi balance.</p>
+              <div class="mini" aria-hidden="true"><div class="mw"><div class="r"><span class="n2 num">52.7<small>GB</small></span><span class="b2"><i style="width:88%"></i></span><span class="n2 num">41<small>min</small></span><span class="b2 c"><i style="width:69%"></i></span></div><span class="rb"></span></div></div></div></div>
+            <div class="step"><span class="n">2</span><div><b>Leave it to update</b><p>It refreshes every 15 minutes by itself. The time under the button shows the last update.</p></div></div>
+            <div class="step"><span class="n">3</span><div><b>Tap to refresh or open Win</b><p>The round button refreshes now. Tapping the rest of the widget opens the Win app.</p></div></div>
+          </div>
+
+          <h2 style="font-size:20px;margin-top:6px">Questions</h2>
+          <div class="faq">
+            <details><summary>Why every 15 minutes, not 5?</summary><p>15 minutes is the shortest interval Android allows for apps working in the background. Tap the round button any time for an instant update.</p></details>
+            <details><summary>Is my password safe?</summary><p>It's encrypted with a key stored in your phone's secure hardware and is only sent to inwi's own server, the same place the Win app sends it. Sign out removes it.</p></details>
+            <details><summary>The widget says "Try later"</summary><p>inwi limits how often you can sign in. Your last numbers stay on screen and the widget tries again on its next update.</p></details>
+            <details><summary>The widget says "Sign in"</summary><p>Your Win password changed or the session ended. Open this app and sign in again.</p></details>
+            <details><summary>The bar turned pink</summary><p>You have less than 10 GB of internet left (or under a fifth of your plan).</p></details>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  $$('[data-th]').forEach(function(b){b.addEventListener('click',function(){
+    var d=b.getAttribute('data-th')==='dark';
+    $$('.scr').forEach(function(s){s.classList.toggle('dark',d)});
+    $$('[data-th]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  })});
+  $('#eye').addEventListener('click',function(){
+    var p=$('#pw'), show=p.type==='password'; p.type=show?'text':'password';
+    this.setAttribute('aria-label',show?'Hide password':'Show password');
+  });
+  $('#refresh').addEventListener('click',function(){
+    var b=this, lbl=b.querySelector('span');
+    if(b.disabled) return;
+    b.disabled=true; b.classList.add('spin'); lbl.textContent='Refreshing…';
+    setTimeout(function(){
+      var d=new Date(), hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+      $('#upd').textContent='Updated '+hm;
+      b.disabled=false; b.classList.remove('spin'); lbl.textContent='Refresh now';
+    },1200);
+  });
+})();
+</script>
+</body>
+</html>

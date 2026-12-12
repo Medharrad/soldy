@@ -1,0 +1,21 @@
+<resources>
+    <color name="card">#FDFBFD</color>
+    <color name="fg">#1E0B21</color>
+    <color name="sub">#4F3F52</color>
+    <color name="track">#ECE2EE</color>
+    <color name="data">#952D98</color>
+    <color name="calls">#00A96E</color>
+    <color name="btn">#952D98</color>
+    <color name="btnfg">#FFFFFF</color>
+    <color name="low">#F0507F</color>
+    <color name="label">#3A2A3D</color>
+    <color name="shadow">#00000000</color>
+    <color name="page">#F6F1F7</color>
+    <color name="field">#FFFFFF</color>
+    <color name="fieldline">#D9CCDC</color>
+    <color name="err">#C2185B</color>
+    <color name="soft">#F0E6F2</color>
+    <color name="ok">#00A96E</color>
+    <color name="line">#E3D7E6</color>
+    <color name="cardbg">#FFFFFF</color>
+</resources>

@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/stage"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/page">
+
+    <!-- ============ 1. SIGN IN ============ -->
+    <ScrollView android:id="@+id/screen_signin" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:visibility="gone">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+            android:paddingStart="24dp" android:paddingEnd="24dp" android:paddingTop="56dp" android:paddingBottom="32dp">
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                <ImageView android:layout_width="32dp" android:layout_height="32dp" android:src="@drawable/ic_app" android:importantForAccessibility="no"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:text="Inwi balance" android:textColor="@color/fg" android:textSize="17sp" android:textStyle="bold"/>
+            </LinearLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="36dp"
+                android:text="Your balance, right on the home screen." android:textColor="@color/fg" android:textSize="34sp" android:textStyle="bold"
+                android:fontFamily="sans-serif-medium" android:letterSpacing="-0.02" android:lineSpacingMultiplier="0.95"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                android:text="Sign in with your Win account once. The widget shows the internet and call minutes you have left and updates itself every 15 minutes."
+                android:textColor="@color/sub" android:textSize="15sp" android:lineSpacingMultiplier="1.25"/>
+            <!-- preview -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:background="@drawable/bg_panel"
+                android:orientation="horizontal" android:padding="14dp" android:importantForAccessibility="noHideDescendants">
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="52.7 GB" android:textColor="@color/fg" android:textSize="18sp" android:textStyle="bold"/>
+                    <ProgressBar android:id="@+id/pv_data" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="6dp" android:layout_marginTop="6dp" android:max="1000" android:progress="0" android:progressDrawable="@drawable/bar_data"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="14dp" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="41 min" android:textColor="@color/fg" android:textSize="18sp" android:textStyle="bold"/>
+                    <ProgressBar android:id="@+id/pv_calls" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="6dp" android:layout_marginTop="6dp" android:max="1000" android:progress="0" android:progressDrawable="@drawable/bar_calls"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="26dp" android:labelFor="@+id/email" android:text="Email" android:textColor="@color/fg" android:textSize="14sp" android:textStyle="bold"/>
+            <EditText android:id="@+id/email" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="6dp"
+                android:background="@drawable/field" android:paddingStart="16dp" android:paddingEnd="16dp" android:inputType="textEmailAddress"
+                android:autofillHints="emailAddress" android:hint="you@example.com" android:textColorHint="@color/sub" android:textColor="@color/fg"
+                android:textSize="16sp" android:imeOptions="actionNext" android:singleLine="true"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:labelFor="@+id/password" android:text="Password" android:textColor="@color/fg" android:textSize="14sp" android:textStyle="bold"/>
+            <FrameLayout android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="6dp">
+                <EditText android:id="@+id/password" android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:background="@drawable/field" android:paddingStart="16dp" android:paddingEnd="56dp" android:inputType="textPassword"
+                    android:autofillHints="password" android:textColor="@color/fg" android:textSize="16sp" android:imeOptions="actionDone" android:singleLine="true"/>
+                <ImageButton android:id="@+id/eye" android:layout_width="48dp" android:layout_height="48dp" android:layout_gravity="end|center_vertical" android:layout_marginEnd="2dp"
+                    android:background="@drawable/bg_soft_circle" android:backgroundTint="#00000000" android:src="@drawable/ic_eye" android:padding="12dp" android:scaleType="fitCenter" android:alpha="0.7" android:contentDescription="Show password"/>
+            </FrameLayout>
+            <TextView android:id="@+id/error" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                android:textColor="@color/err" android:textSize="14sp" android:lineSpacingMultiplier="1.2" android:visibility="gone"/>
+            <FrameLayout android:id="@+id/signin" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="22dp"
+                android:background="@drawable/btn_primary" android:stateListAnimator="@animator/press" android:clickable="true" android:focusable="true" android:contentDescription="Sign in">
+                <TextView android:id="@+id/signin_lbl" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:text="Sign in" android:textColor="@color/btnfg" android:textSize="16sp" android:textStyle="bold"/>
+                <ProgressBar android:id="@+id/signin_spin" style="@android:style/Widget.Material.ProgressBar" android:layout_width="24dp" android:layout_height="24dp" android:layout_gravity="center" android:indeterminateTint="@color/btnfg" android:visibility="gone"/>
+            </FrameLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:orientation="horizontal">
+                <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_marginTop="1dp" android:src="@drawable/ic_lock" android:importantForAccessibility="no"/>
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="10dp"
+                    android:text="Your password is encrypted on this phone and only ever sent to inwi. Use the same email and password as the Win app."
+                    android:textColor="@color/sub" android:textSize="12.5sp" android:lineSpacingMultiplier="1.25"/>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ============ 2. HOME ============ -->
+    <ScrollView android:id="@+id/screen_home" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:visibility="gone">
+        <LinearLayout android:id="@+id/home_list" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+            android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="48dp" android:paddingBottom="32dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/ic_app" android:importantForAccessibility="no"/>
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:text="Inwi balance" android:textColor="@color/fg" android:textSize="17sp" android:textStyle="bold"/>
+                <TextView android:id="@+id/avatar" android:layout_width="40dp" android:layout_height="40dp" android:background="@drawable/bg_soft_circle" android:gravity="center" android:textColor="@color/fg" android:textSize="15sp" android:textStyle="bold" android:text="W"/>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:background="@drawable/bg_panel" android:orientation="vertical" android:padding="18dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Internet left" android:textColor="@color/sub" android:textSize="12sp" android:textStyle="bold"/>
+                    <TextView android:id="@+id/h_data_pct" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/sub" android:textSize="12.5sp"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="horizontal" android:gravity="bottom">
+                    <TextView android:id="@+id/h_data" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/fg" android:textSize="44sp" android:textStyle="bold" android:fontFamily="sans-serif-medium" android:letterSpacing="-0.03" android:includeFontPadding="false" android:fontFeatureSettings="tnum" android:text="–"/>
+                    <TextView android:id="@+id/h_data_u" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_marginBottom="4dp" android:textColor="@color/sub" android:textSize="16sp" android:text="GB"/>
+                </LinearLayout>
+                <ProgressBar android:id="@+id/h_data_bar" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="10dp" android:layout_marginTop="10dp" android:max="1000" android:progressDrawable="@drawable/bar_data"/>
+                <TextView android:id="@+id/h_data_of" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="@color/sub" android:textSize="12.5sp"/>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Calls left" android:textColor="@color/sub" android:textSize="12sp" android:textStyle="bold"/>
+                    <TextView android:id="@+id/h_calls_pct" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/sub" android:textSize="12.5sp"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="horizontal" android:gravity="bottom">
+                    <TextView android:id="@+id/h_calls" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/fg" android:textSize="30sp" android:textStyle="bold" android:fontFamily="sans-serif-medium" android:letterSpacing="-0.02" android:includeFontPadding="false" android:fontFeatureSettings="tnum" android:text="–"/>
+                    <TextView android:id="@+id/h_calls_u" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="3dp" android:layout_marginBottom="2dp" android:textColor="@color/sub" android:textSize="14sp" android:text="min"/>
+                </LinearLayout>
+                <ProgressBar android:id="@+id/h_calls_bar" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="10dp" android:layout_marginTop="10dp" android:max="1000" android:progressDrawable="@drawable/bar_calls"/>
+                <TextView android:id="@+id/h_calls_of" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="@color/sub" android:textSize="12.5sp"/>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="14dp" android:background="@color/line"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal" android:gravity="center_vertical">
+                    <View android:id="@+id/h_dot" android:layout_width="8dp" android:layout_height="8dp" android:background="@drawable/dot_ok"/>
+                    <TextView android:id="@+id/h_updated" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:textColor="@color/sub" android:textSize="12.5sp"/>
+                    <TextView android:id="@+id/h_next" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/sub" android:textSize="12.5sp"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <FrameLayout android:id="@+id/refresh" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="16dp"
+                android:background="@drawable/btn_primary" android:stateListAnimator="@animator/press" android:clickable="true" android:focusable="true" android:contentDescription="Refresh now">
+                <LinearLayout android:id="@+id/refresh_lbl" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:orientation="horizontal" android:gravity="center_vertical">
+                    <ImageView android:id="@+id/refresh_icon" android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_refresh" android:importantForAccessibility="no"/>
+                    <TextView android:id="@+id/refresh_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:text="Refresh now" android:textColor="@color/btnfg" android:textSize="16sp" android:textStyle="bold"/>
+                </LinearLayout>
+            </FrameLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:orientation="horizontal">
+                <LinearLayout android:id="@+id/tile_widget" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="104dp" android:background="@drawable/bg_tile" android:stateListAnimator="@animator/press" android:clickable="true" android:focusable="true" android:orientation="vertical" android:padding="14dp">
+                    <ImageView android:layout_width="30dp" android:layout_height="30dp" android:background="@drawable/bg_soft_round" android:src="@drawable/ic_widgets" android:padding="7dp" android:importantForAccessibility="no"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Widget" android:textColor="@color/fg" android:textSize="14sp" android:textStyle="bold"/>
+                    <TextView android:id="@+id/tile_widget_state" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textColor="@color/ok" android:textSize="12sp" android:textStyle="bold"/>
+                </LinearLayout>
+                <LinearLayout android:id="@+id/tile_help" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:minHeight="104dp" android:background="@drawable/bg_tile" android:stateListAnimator="@animator/press" android:clickable="true" android:focusable="true" android:orientation="vertical" android:padding="14dp">
+                    <ImageView android:layout_width="30dp" android:layout_height="30dp" android:background="@drawable/bg_soft_round" android:src="@drawable/ic_info" android:padding="7dp" android:importantForAccessibility="no"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="How it works" android:textColor="@color/fg" android:textSize="14sp" android:textStyle="bold"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="Adding the widget, updates, privacy" android:textColor="@color/sub" android:textSize="12sp"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:background="@drawable/bg_panel" android:orientation="vertical" android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="14dp" android:paddingBottom="14dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Auto-refresh" android:textColor="@color/sub" android:textSize="12sp" android:textStyle="bold"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Every 15 minutes, also when the phone is locked. Android doesn't allow shorter background updates." android:textColor="@color/sub" android:textSize="12.5sp" android:lineSpacingMultiplier="1.25"/>
+            </LinearLayout>
+
+            <FrameLayout android:id="@+id/signout" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="16dp"
+                android:background="@drawable/btn_ghost" android:stateListAnimator="@animator/press" android:clickable="true" android:focusable="true" android:contentDescription="Sign out">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:text="Sign out" android:textColor="@color/err" android:textSize="16sp"/>
+            </FrameLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ============ 3. HOW IT WORKS ============ -->
+    <ScrollView android:id="@+id/screen_help" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:visibility="gone">
+        <LinearLayout android:id="@+id/help_list" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+            android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="44dp" android:paddingBottom="32dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                <ImageButton android:id="@+id/back" android:layout_width="44dp" android:layout_height="44dp" android:background="@drawable/bg_soft_circle" android:src="@drawable/ic_back" android:padding="11dp" android:scaleType="fitCenter" android:stateListAnimator="@animator/press" android:contentDescription="Back"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:text="How it works" android:textColor="@color/fg" android:textSize="20sp" android:textStyle="bold"/>
+            </LinearLayout>
+            <LinearLayout android:id="@+id/steps" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:orientation="vertical"/>
+            <!-- mini widget, inserted under step 1 by code -->
+            <FrameLayout android:id="@+id/mini" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_mini_wall" android:padding="12dp" android:importantForAccessibility="noHideDescendants">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_mini_card" android:orientation="horizontal" android:padding="10dp" android:gravity="center_vertical">
+                    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="52.7 GB" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold"/>
+                        <ProgressBar style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="4dp" android:layout_marginTop="4dp" android:max="100" android:progress="88" android:progressDrawable="@drawable/mini_bar_data"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="41 min" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold"/>
+                        <ProgressBar style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="4dp" android:layout_marginTop="4dp" android:max="100" android:progress="69" android:progressDrawable="@drawable/mini_bar_calls"/>
+                    </LinearLayout>
+                    <View android:layout_width="28dp" android:layout_height="28dp" android:layout_marginStart="10dp" android:background="@drawable/mini_btn"/>
+                </LinearLayout>
+            </FrameLayout>
+            <TextView android:id="@+id/q_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="26dp" android:text="Questions" android:textColor="@color/fg" android:textSize="20sp" android:textStyle="bold"/>
+            <LinearLayout android:id="@+id/faq" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="vertical"/>
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>
