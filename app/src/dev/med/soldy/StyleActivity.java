@@ -89,7 +89,7 @@ public class StyleActivity extends Activity {
         title.setText(editing ? "Widget style" : "Add a widget");
         lead.setText(editing
                 ? "Pick how this " + (small ? "small" : "large") + " widget looks. Every style follows your phone's light or dark theme."
-                : "Pick a size and a style, then place it on your home screen. Every style follows your phone's light or dark theme.");
+                : "Pick a size, then tap Add to home screen under the style you like. Every style follows your phone's light or dark theme.");
 
         sizeRow.removeAllViews();
         sizeRow.setVisibility(editing ? View.GONE : View.VISIBLE);
@@ -145,6 +145,25 @@ public class StyleActivity extends Activity {
             box.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
             wall.addView(box, small ? new FrameLayout.LayoutParams(dp(176), dp(70)) : new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(150)));
             card.addView(wall, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+            // The obvious way in: a real button under each preview.
+            boolean inUse = i == current;
+            TextView add = text(editing ? (inUse ? "In use" : "Use this style") : "+  Add to home screen", 15,
+                    inUse ? R.color.sub : R.color.btnfg, true);
+            add.setBackgroundResource(inUse ? R.drawable.btn_ghost : R.drawable.btn_primary);
+            add.setGravity(Gravity.CENTER);
+            add.setMinHeight(dp(52));
+            add.setEnabled(!inUse);
+            if (!inUse) {
+                add.setClickable(true);
+                add.setFocusable(true);
+                add.setStateListAnimator(AnimatorInflater.loadStateListAnimator(this, R.animator.press));
+                add.setContentDescription((editing ? "Use the " : "Add the ") + BalanceWidget.STYLE_NAMES[i] + (editing ? " style" : " widget to your home screen"));
+                add.setOnClickListener(v -> pick(style));
+            }
+            LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            bp.topMargin = dp(12);
+            card.addView(add, bp);
 
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.topMargin = dp(12);
@@ -205,6 +224,14 @@ public class StyleActivity extends Activity {
             return;
         }
         AppWidgetManager m = getSystemService(AppWidgetManager.class);
+        if (!m.isRequestPinAppWidgetSupported()) {     // some launchers can't take widgets from apps
+            new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                    .setTitle("Add it from your home screen")
+                    .setMessage("Your launcher doesn't let apps place widgets. Long-press an empty spot on your home screen, tap Widgets, find Soldy and drag it onto the screen. You'll pick the style there.")
+                    .setPositiveButton("Got it", null)
+                    .show();
+            return;
+        }
         Snapshot s = Snapshot.load(Api.prefs(this));
         Bundle extras = new Bundle();
         extras.putParcelable(AppWidgetManager.EXTRA_APPWIDGET_PREVIEW,
