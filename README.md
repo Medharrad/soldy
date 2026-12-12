@@ -21,8 +21,8 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/widget-dark.png" width="400" alt="Both WBW widgets on a home screen, dark theme: the large one shows 52.7 GB of 60 GB internet and 41 of 60 minutes of calls left; the small one shows 52.7 GB and 41 min">
-  <img src="docs/screenshots/widget-light.png" width="400" alt="The same two widgets in the light theme">
+  <img src="docs/screenshots/widget-dark.png" width="400" alt="Four WBW widgets on a home screen, dark theme: Tiles (large), Win and Glance (small), Rings (large), each showing 52.7 GB of internet and 41 minutes of calls left">
+  <img src="docs/screenshots/widget-light.png" width="400" alt="The same four widgets in the light theme">
 </p>
 
 ---
@@ -36,11 +36,25 @@
 | **Always fresh** | Updates itself every 15 minutes; the round button refreshes instantly |
 | **Last update** | The time of the last update sits under the button |
 | **Your theme** | Follows light and dark mode, in Win's mint and purple |
-| **Two sizes** | Large 4×2 with both bars, or small 2×1 with internet and a calls line |
+| **Five styles** | Bars, Rings, Glance, Win and Tiles, picked per widget with live previews |
+| **Two sizes** | Large 4×2, or small 2×1 with internet and a calls line |
 | **Low-balance alerts** | A notification under 10 GB, again under 2 GB, and when calls drop under 10 min |
 | **Low warning** | The internet bar turns pink under 10 GB (or a fifth of your plan) |
 | **Update check** | A banner and one notification when a new version is out |
 | **No root** | Sign in with the email and password you use in the Win app |
+
+## Styles
+
+Pick a style each time you add a widget, so two widgets can look different. Change it later from the app's **Widget** tile, or long-press the widget and open its settings on launchers that support it. Glance has no card and always uses white text, so it reads on any wallpaper.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/styles-light.png" width="200" alt="Style picker, light: Bars, Rings and Glance previews"><br><sub>Bars · Rings · Glance</sub></td>
+    <td align="center"><img src="docs/screenshots/styles2-light.png" width="200" alt="Style picker, light: Glance, Win and Tiles previews"><br><sub>Glance · Win · Tiles</sub></td>
+    <td align="center"><img src="docs/screenshots/styles-dark.png" width="200" alt="Style picker, dark: Bars, Rings and Glance previews"><br><sub>Dark</sub></td>
+    <td align="center"><img src="docs/screenshots/styles2-dark.png" width="200" alt="Style picker, dark: Glance, Win and Tiles previews"><br><sub>Dark</sub></td>
+  </tr>
+</table>
 
 ## Screenshots
 
@@ -66,7 +80,7 @@
 1. Download [`wbw.apk`](https://github.com/Medharrad/wins-balance-widget/releases/latest/download/wbw.apk) on your phone.
 2. Open it and allow installing apps from that source when Android asks.
 3. Open **WBW** and sign in with your Win email and password.
-4. Tap the **Widget** tile and pick **Large** or **Small**, or long-press your home screen → **Widgets** → **Win's Balance Widget**.
+4. Tap the **Widget** tile, pick **Large** or **Small** and a style. Or long-press your home screen → **Widgets** → **Win's Balance Widget**, and pick the style when it asks.
 5. Allow notifications if you want low-balance alerts (you can switch them off on the home screen).
 
 Updating: WBW tells you when a new version is out. Install the new APK over the old one; you stay signed in.
@@ -123,8 +137,9 @@ app/
     Api.java            inwi API: sign-in, key renewal, balance
     Creds.java          encrypted password storage (Android Keystore)
     Snapshot.java       last balance, cached for the widget
-    BalanceWidget.java  the large home-screen widget (and drawing for both sizes)
+    BalanceWidget.java  the large widget; draws every widget in its own style
     SmallWidget.java    the 2×1 widget
+    StyleActivity.java  style picker with live previews (also the launcher's configure screen)
     Alerts.java         low-balance notifications
     Updates.java        new-version check against GitHub releases
     RefreshJob.java     15-minute and on-demand background refresh

@@ -338,17 +338,11 @@ public class MainActivity extends Activity {
         widgetState.setTextColor(getColor(on ? R.color.ok : R.color.data));
     }
 
-    /** Pick a size, then ask the launcher to place it. Launchers without pinning get the how-to. */
+    /** Pick a size and style, then ask the launcher to place it. Launchers without pinning get the how-to. */
     private void chooseWidget() {
         AppWidgetManager m = getSystemService(AppWidgetManager.class);
         if (!m.isRequestPinAppWidgetSupported()) { go(helpScreen, true); return; }
-        String[] sizes = {"Large · 4×2 · internet and calls", "Small · 2×1 · internet, calls on one line"};
-        new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle("Add a widget")
-                .setItems(sizes, (d, i) -> m.requestPinAppWidget(
-                        new ComponentName(this, i == 0 ? BalanceWidget.class : SmallWidget.class), null, null))
-                .setNegativeButton("Cancel", null)
-                .show();
+        startActivity(new android.content.Intent(this, StyleActivity.class));
     }
 
     // ---- how it works ---------------------------------------------------------------------
@@ -356,7 +350,7 @@ public class MainActivity extends Activity {
     private void buildHelp() {
         LinearLayout steps = findViewById(R.id.steps);
         String[][] st = {
-                {"Add the widget", "Tap the Widget tile in this app and pick Large (4×2) or Small (2×1). Or long-press your home screen, open Widgets and pick Win's Balance Widget."},
+                {"Add the widget", "Tap the Widget tile in this app, pick Large (4×2) or Small (2×1) and one of five styles. Or long-press your home screen, open Widgets and pick Win's Balance Widget."},
                 {"Leave it to update", "It refreshes every 15 minutes by itself. The time under its button shows the last update."},
                 {"Tap to refresh or open Win", "The round button refreshes right away. Tapping the rest of the widget opens the Win app."}};
         View mini = findViewById(R.id.mini);
@@ -395,6 +389,7 @@ public class MainActivity extends Activity {
                 {"The widget says \"Sign in\"", "Your Win password changed or the session ended. Open this app and sign in again."},
                 {"The bar turned pink", "You have less than 10 GB of internet left, or less than a fifth of your plan."},
                 {"When do alerts come?", "Once when internet drops under 10 GB, once more under 2 GB, and once when calls drop under 10 minutes. They start again after your plan renews. Turn them off on the home screen."},
+                {"How do I change a widget's style?", "Tap the Widget tile here and pick the widget under On your home screen. On many launchers you can also long-press the widget and open its settings."},
                 {"How do I update WBW?", "When a new version is out, a banner shows here and you get one notification. Download the new file and install it over the old one; you stay signed in."}};
         for (int i = 0; i < qa.length; i++) {
             LinearLayout item = new LinearLayout(this);

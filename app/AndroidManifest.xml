@@ -13,6 +13,11 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <activity android:name=".StyleActivity" android:label="Widget style" android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/>
+            </intent-filter>
+        </activity>
         <service android:name=".RefreshJob" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false"/>
         <receiver android:name=".BalanceWidget" android:exported="true" android:label="Win's Balance Widget">
             <intent-filter>
