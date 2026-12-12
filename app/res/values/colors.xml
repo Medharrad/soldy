@@ -18,4 +18,20 @@
     <color name="ok">#00A96E</color>
     <color name="line">#E3D7E6</color>
     <color name="cardbg">#FFFFFF</color>
+    <color name="win_card">#00E696</color>
+    <color name="win_fg">#1D0D21</color>
+    <color name="win_sub">#3B1F3F</color>
+    <color name="win_track">#331D0D21</color>
+    <color name="win_bar">#5B1A5E</color>
+    <color name="win_bar2">#5B1A5E</color>
+    <color name="win_low">#C2185B</color>
+    <color name="win_btn">#1D0D21</color>
+    <color name="win_btnfg">#00E696</color>
+    <color name="glance_fg">#FFFFFF</color>
+    <color name="glance_sub">#F1E6F3</color>
+    <color name="glance_shadow">#CC000000</color>
+    <color name="glance_track">#4DFFFFFF</color>
+    <color name="wall_a">#55628F</color>
+    <color name="wall_b">#A897BF</color>
+    <color name="glance_bar">#00E696</color>
 </resources>
