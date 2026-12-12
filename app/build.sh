@@ -5,7 +5,7 @@
 #   KEYSTORE=release.keystore ...     signing key (default: soldy.keystore, created if missing)
 set -euo pipefail
 cd "$(dirname "$0")"
-VERSION=${VERSION:-1.4.1}
+VERSION=${VERSION:-1.4.2}
 SDK=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/opt/homebrew/share/android-commandlinetools}}
 BT=$SDK/build-tools/36.0.0
 AJ=$SDK/platforms/android-37.0/android.jar
