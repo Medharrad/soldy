@@ -28,5 +28,6 @@ if [ ! -f "$KEYSTORE" ]; then
   keytool -genkeypair -keystore "$KEYSTORE" -storepass "$KS_PASS" -keypass "$KS_PASS" -alias key -keyalg RSA -keysize 2048 \
     -validity 10000 -dname "CN=Soldy" >/dev/null 2>&1
 fi
-"$BT/apksigner" sign --ks "$KEYSTORE" --ks-pass "pass:$KS_PASS" --key-pass "pass:$KS_PASS" --out build/soldy.apk build/aligned.apk
-echo "Soldy $VERSION (code $CODE): $(ls -l build/soldy.apk | awk '{print $5}') bytes"
+"$BT/apksigner" sign --ks "$KEYSTORE" --ks-pass "pass:$KS_PASS" --key-pass "pass:$KS_PASS" --out "build/soldy-$VERSION.apk" build/aligned.apk
+rm -f build/aligned.apk
+echo "Soldy $VERSION (code $CODE): build/soldy-$VERSION.apk, $(ls -l "build/soldy-$VERSION.apk" | awk '{print $5}') bytes"

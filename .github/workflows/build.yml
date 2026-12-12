@@ -42,11 +42,14 @@ jobs:
         run: |
           if [ "$GITHUB_REF_TYPE" = tag ]; then export VERSION="${GITHUB_REF_NAME#v}"; fi
           app/build.sh
+          APK=$(ls app/build/soldy-*.apk)
+          echo "APK=$APK" >> "$GITHUB_ENV"
+          echo "APK_NAME=$(basename "$APK" .apk)" >> "$GITHUB_ENV"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: soldy-apk
-          path: app/build/soldy.apk
+          name: ${{ env.APK_NAME }}
+          path: ${{ env.APK }}
 
       - name: Publish release
         if: github.ref_type == 'tag'
@@ -54,7 +57,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" app/build/soldy.apk --clobber
+            gh release upload "$GITHUB_REF_NAME" "$APK" --clobber
           else
-            gh release create "$GITHUB_REF_NAME" app/build/soldy.apk --title "Soldy ${GITHUB_REF_NAME#v}" --generate-notes
+            gh release create "$GITHUB_REF_NAME" "$APK" --title "Soldy ${GITHUB_REF_NAME#v}" --generate-notes
           fi
