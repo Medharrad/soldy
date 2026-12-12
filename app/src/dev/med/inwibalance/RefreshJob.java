@@ -40,6 +40,7 @@ public class RefreshJob extends JobService {
     public boolean onStartJob(JobParameters p) {
         new Thread(() -> {
             BalanceWidget.runFetch(getApplicationContext());
+            try { Updates.checkFromJob(getApplicationContext()); } catch (Throwable ignored) { }
             jobFinished(p, false);
         }).start();
         return true;

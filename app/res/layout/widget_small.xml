@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/bg_card" android:importantForAccessibility="no"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingStart="12dp" android:paddingEnd="8dp" android:paddingTop="6dp" android:paddingBottom="6dp">
+        <FrameLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content">
+            <LinearLayout android:id="@+id/content" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="bottom">
+                    <FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <TextView android:id="@+id/data_n" android:shadowColor="@color/shadow" android:shadowRadius="4" android:shadowDy="1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/fg" android:textSize="20sp" android:textStyle="bold" android:fontFamily="sans-serif-medium" android:includeFontPadding="false" android:maxLines="1" android:text="52.7"/>
+                        <TextView android:id="@+id/data_n_low" android:shadowColor="@color/shadow" android:shadowRadius="4" android:shadowDy="1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" android:textColor="@color/low" android:textSize="20sp" android:textStyle="bold" android:fontFamily="sans-serif-medium" android:includeFontPadding="false" android:maxLines="1" android:text="52.7"/>
+                    </FrameLayout>
+                    <TextView android:id="@+id/data_u" android:shadowColor="@color/shadow" android:shadowRadius="4" android:shadowDy="1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="3dp" android:layout_marginBottom="1dp" android:textColor="@color/sub" android:textSize="11sp" android:includeFontPadding="false" android:text="GB"/>
+                </LinearLayout>
+                <FrameLayout android:layout_width="match_parent" android:layout_height="6dp" android:layout_marginTop="4dp">
+                    <ProgressBar android:id="@+id/data_bar" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="6dp" android:max="1000" android:progress="880" android:indeterminate="false" android:progressDrawable="@drawable/bar_data"/>
+                    <ProgressBar android:id="@+id/data_bar_low" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="6dp" android:max="1000" android:progress="880" android:visibility="gone" android:indeterminate="false" android:progressDrawable="@drawable/bar_data_low"/>
+                </FrameLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="horizontal">
+                    <TextView android:id="@+id/calls_n" android:shadowColor="@color/shadow" android:shadowRadius="4" android:shadowDy="1" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textColor="@color/label" android:textSize="11sp" android:textStyle="bold" android:includeFontPadding="false" android:maxLines="1" android:text="41 min"/>
+                    <TextView android:id="@+id/tv_time" android:shadowColor="@color/shadow" android:shadowRadius="4" android:shadowDy="1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/sub" android:textSize="10sp" android:includeFontPadding="false" android:maxLines="1" android:text="16:49"/>
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:id="@+id/gate" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+                <TextView android:shadowColor="@color/shadow" android:shadowRadius="4" android:shadowDy="1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/fg" android:textSize="14sp" android:textStyle="bold" android:text="Sign in to Win"/>
+                <TextView android:shadowColor="@color/shadow" android:shadowRadius="4" android:shadowDy="1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/sub" android:textSize="11sp" android:text="Tap to open WBW"/>
+            </LinearLayout>
+        </FrameLayout>
+        <FrameLayout android:layout_width="44dp" android:layout_height="44dp" android:layout_marginStart="6dp">
+            <ImageButton android:id="@+id/btn_refresh" android:layout_width="36dp" android:layout_height="36dp" android:layout_gravity="center" android:background="@drawable/btn_circle" android:src="@drawable/ic_refresh" android:padding="8dp" android:scaleType="fitCenter" android:contentDescription="Refresh balance"/>
+            <ProgressBar android:id="@+id/spin" style="@android:style/Widget.Material.ProgressBar" android:layout_width="20dp" android:layout_height="20dp" android:layout_gravity="center" android:indeterminate="true" android:indeterminateTint="@color/btnfg" android:visibility="gone"/>
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>

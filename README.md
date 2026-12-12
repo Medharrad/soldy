@@ -21,8 +21,8 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/widget-dark.png" width="400" alt="WBW widget on a home screen, dark theme: 52.7 GB of 60 GB internet left, 41 of 60 minutes of calls left, updated 16:49">
-  <img src="docs/screenshots/widget-light.png" width="400" alt="The same widget in the light theme">
+  <img src="docs/screenshots/widget-dark.png" width="400" alt="Both WBW widgets on a home screen, dark theme: the large one shows 52.7 GB of 60 GB internet and 41 of 60 minutes of calls left; the small one shows 52.7 GB and 41 min">
+  <img src="docs/screenshots/widget-light.png" width="400" alt="The same two widgets in the light theme">
 </p>
 
 ---
@@ -36,7 +36,10 @@
 | **Always fresh** | Updates itself every 15 minutes; the round button refreshes instantly |
 | **Last update** | The time of the last update sits under the button |
 | **Your theme** | Follows light and dark mode, in Win's mint and purple |
+| **Two sizes** | Large 4×2 with both bars, or small 2×1 with internet and a calls line |
+| **Low-balance alerts** | A notification under 10 GB, again under 2 GB, and when calls drop under 10 min |
 | **Low warning** | The internet bar turns pink under 10 GB (or a fifth of your plan) |
+| **Update check** | A banner and one notification when a new version is out |
 | **No root** | Sign in with the email and password you use in the Win app |
 
 ## Screenshots
@@ -63,9 +66,10 @@
 1. Download [`wbw.apk`](https://github.com/Medharrad/wins-balance-widget/releases/latest/download/wbw.apk) on your phone.
 2. Open it and allow installing apps from that source when Android asks.
 3. Open **WBW** and sign in with your Win email and password.
-4. Tap the **Widget** tile, or long-press your home screen → **Widgets** → **Win's Balance Widget**.
+4. Tap the **Widget** tile and pick **Large** or **Small**, or long-press your home screen → **Widgets** → **Win's Balance Widget**.
+5. Allow notifications if you want low-balance alerts (you can switch them off on the home screen).
 
-Updating: install the new APK over the old one. You stay signed in.
+Updating: WBW tells you when a new version is out. Install the new APK over the old one; you stay signed in.
 
 ## Widget states
 
@@ -79,7 +83,7 @@ Updating: install the new APK over the old one. You stay signed in.
 
 ## Privacy and how it works
 
-- **One server only.** WBW talks to inwi's own API (`api.win.ma`), the same one the Win app uses. No analytics, no tracking, no other servers.
+- **Two servers only.** Your balance comes from inwi's own API (`api.win.ma`), the same one the Win app uses. Once a day WBW asks GitHub's public API for the latest release number; that request carries nothing about you. No analytics, no tracking.
 - **Your password** is encrypted with a key that never leaves your phone's hardware keystore. It is only used to sign in again if inwi's keys run out, for example after the phone was off for two weeks. **Sign out** deletes it.
 - **Sign-in keys.** inwi issues 7-day access keys. WBW reuses the key until it is about to expire, so it signs in about once a week. inwi limits how often you can sign in; this keeps the widget from being blocked.
 - **Updates every 15 minutes** run as a background job. 15 minutes is the shortest interval Android allows, and background jobs keep network access on recent Android versions where ordinary background apps lose it.
@@ -94,7 +98,19 @@ cd app
 ./build.sh        # → app/build/wbw.apk
 ```
 
-The first build creates a signing key at `app/debug.keystore`. Keep it: Android only installs updates signed with the same key. Edit the SDK paths at the top of `build.sh` if your SDK lives elsewhere.
+`VERSION=1.5.0 ./build.sh` sets the version (the version code is derived from it). The SDK is taken from `ANDROID_HOME`, or Homebrew's location on a Mac.
+
+The first build creates a signing key at `app/debug.keystore`. Keep it: Android only installs updates signed with the same key.
+
+### Automatic builds
+
+[GitHub Actions](.github/workflows/build.yml) builds the APK on every push and pull request (download it from the run's artifacts). Pushing a tag publishes a signed release:
+
+```sh
+git tag v1.5.0 && git push origin v1.5.0
+```
+
+Releases are signed with the key stored in the repository secret `KEYSTORE_B64` (the keystore, base64-encoded). Without it, tag builds stop instead of publishing an APK that can't update existing installs.
 
 <details>
 <summary><b>Project layout</b></summary>
@@ -107,10 +123,15 @@ app/
     Api.java            inwi API: sign-in, key renewal, balance
     Creds.java          encrypted password storage (Android Keystore)
     Snapshot.java       last balance, cached for the widget
-    BalanceWidget.java  the home-screen widget
+    BalanceWidget.java  the large home-screen widget (and drawing for both sizes)
+    SmallWidget.java    the 2×1 widget
+    Alerts.java         low-balance notifications
+    Updates.java        new-version check against GitHub releases
     RefreshJob.java     15-minute and on-demand background refresh
     MainActivity.java   sign-in, home and how-it-works screens (animated)
   res/                  layouts, colours (values / values-night), drawables
+.github/workflows/
+  build.yml             build on push, signed release on tags
 docs/
   screenshots/          README images
   design/               HTML mock-ups of the widget and app screens

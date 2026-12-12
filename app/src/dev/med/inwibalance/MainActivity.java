@@ -66,9 +66,15 @@ public class MainActivity extends Activity {
         refreshBtn.setOnClickListener(v -> refresh());
         findViewById(R.id.tile_help).setOnClickListener(v -> go(helpScreen, true));
         findViewById(R.id.back).setOnClickListener(v -> go(homeScreen, false));
-        findViewById(R.id.tile_widget).setOnClickListener(v -> { if (widgetCount() == 0) pin(); else go(helpScreen, true); });
+        findViewById(R.id.tile_widget).setOnClickListener(v -> chooseWidget());
+        findViewById(R.id.alerts_row).setOnClickListener(v -> toggleAlerts());
+        findViewById(R.id.update_btn).setOnClickListener(v ->
+                startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(Updates.PAGE))));
+        ((TextView) findViewById(R.id.version)).setText("WBW " + Updates.current(this));
+        Alerts.channels(this);
         findViewById(R.id.signout).setOnClickListener(v -> {
             Api.signOut(this);
+            Alerts.clear(this);
             RefreshJob.stopPeriodic(this);
             BalanceWidget.draw(this, BalanceWidget.State.AUTH, null);
             go(signinScreen, false);
@@ -83,7 +89,61 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (current == homeScreen || current == helpScreen) { renderHome(false); renderWidgetTile(); }
+        if (current == homeScreen || current == helpScreen) { renderHome(false); renderWidgetTile(); renderAlerts(); checkUpdate(); }
+    }
+
+    // ---- alerts ---------------------------------------------------------------------------
+
+    private static final int ASK_NOTIFY = 7;
+
+    private void renderAlerts() {
+        ((android.widget.Switch) findViewById(R.id.alerts_switch)).setChecked(Alerts.enabled(this) && Alerts.allowed(this));
+    }
+
+    private void toggleAlerts() {
+        boolean on = Alerts.enabled(this) && Alerts.allowed(this);
+        if (on) { Alerts.setEnabled(this, false); renderAlerts(); return; }
+        Alerts.setEnabled(this, true);
+        if (Alerts.allowed(this)) renderAlerts(); else askNotify(true);
+    }
+
+    /** Android 13+ needs the user's OK to show notifications. */
+    private void askNotify(boolean fromSwitch) {
+        if (android.os.Build.VERSION.SDK_INT < 33 || Alerts.allowed(this)) return;
+        android.content.SharedPreferences p = Alerts.prefs(this);
+        if (!fromSwitch && p.getBoolean("asked", false)) return;
+        p.edit().putBoolean("asked", true).putBoolean("fromSwitch", fromSwitch).apply();
+        requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, ASK_NOTIFY);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
+        if (code != ASK_NOTIFY) return;
+        boolean granted = res.length > 0 && res[0] == android.content.pm.PackageManager.PERMISSION_GRANTED;
+        boolean fromSwitch = Alerts.prefs(this).getBoolean("fromSwitch", false);
+        if (!granted && fromSwitch && android.os.Build.VERSION.SDK_INT >= 33
+                && !shouldShowRequestPermissionRationale(android.Manifest.permission.POST_NOTIFICATIONS)) {
+            // Android won't ask again: send them to WBW's notification settings.
+            startActivity(new android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, getPackageName()));
+        }
+        renderAlerts();
+    }
+
+    // ---- updates --------------------------------------------------------------------------
+
+    private void checkUpdate() {
+        new Thread(() -> {
+            String v = Updates.checkFromApp(this);
+            runOnUiThread(() -> {
+                View b = findViewById(R.id.update_banner);
+                if (v == null) { b.setVisibility(View.GONE); return; }
+                ((TextView) findViewById(R.id.update_txt)).setText("WBW " + v + " is out. You have " + Updates.current(this) + ".");
+                if (b.getVisibility() == View.VISIBLE) return;
+                b.setAlpha(0f); b.setTranslationY(-dp(8)); b.setVisibility(View.VISIBLE);
+                b.animate().alpha(1f).translationY(0).setDuration(260).setInterpolator(decel).start();
+            });
+        }).start();
     }
 
     @Override
@@ -109,7 +169,7 @@ public class MainActivity extends Activity {
 
     /** First frame of a screen: fill it and stagger its blocks in. */
     private void enter(View screen) {
-        if (screen == homeScreen) { renderHome(false); renderWidgetTile(); stagger(findViewById(R.id.home_list)); }
+        if (screen == homeScreen) { renderHome(false); renderWidgetTile(); renderAlerts(); checkUpdate(); stagger(findViewById(R.id.home_list)); }
         else if (screen == helpScreen) stagger(findViewById(R.id.help_list));
         else {
             email.setText(email.getText().length() == 0 ? Creds.email(this) : email.getText());
@@ -155,6 +215,7 @@ public class MainActivity extends Activity {
                 if (m != null) { fail(m); return; }
                 password.setText("");
                 RefreshJob.startPeriodic(this);
+                askNotify(false);
                 go(homeScreen, true);
                 refresh();
             });
@@ -269,9 +330,7 @@ public class MainActivity extends Activity {
 
     private static int frac(long rest, long total) { return total > 0 ? (int) Math.min(1000, rest * 1000 / total) : 0; }
 
-    private int widgetCount() {
-        return getSystemService(AppWidgetManager.class).getAppWidgetIds(new ComponentName(this, BalanceWidget.class)).length;
-    }
+    private int widgetCount() { return BalanceWidget.count(this); }
 
     private void renderWidgetTile() {
         boolean on = widgetCount() > 0;
@@ -279,10 +338,17 @@ public class MainActivity extends Activity {
         widgetState.setTextColor(getColor(on ? R.color.ok : R.color.data));
     }
 
-    private void pin() {
+    /** Pick a size, then ask the launcher to place it. Launchers without pinning get the how-to. */
+    private void chooseWidget() {
         AppWidgetManager m = getSystemService(AppWidgetManager.class);
-        if (m.isRequestPinAppWidgetSupported()) m.requestPinAppWidget(new ComponentName(this, BalanceWidget.class), null, null);
-        else go(helpScreen, true);
+        if (!m.isRequestPinAppWidgetSupported()) { go(helpScreen, true); return; }
+        String[] sizes = {"Large · 4×2 · internet and calls", "Small · 2×1 · internet, calls on one line"};
+        new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle("Add a widget")
+                .setItems(sizes, (d, i) -> m.requestPinAppWidget(
+                        new ComponentName(this, i == 0 ? BalanceWidget.class : SmallWidget.class), null, null))
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 
     // ---- how it works ---------------------------------------------------------------------
@@ -290,7 +356,7 @@ public class MainActivity extends Activity {
     private void buildHelp() {
         LinearLayout steps = findViewById(R.id.steps);
         String[][] st = {
-                {"Add the widget", "Tap the Widget tile on the home screen of this app, or long-press your home screen, open Widgets and pick Win's Balance Widget (WBW)."},
+                {"Add the widget", "Tap the Widget tile in this app and pick Large (4×2) or Small (2×1). Or long-press your home screen, open Widgets and pick Win's Balance Widget."},
                 {"Leave it to update", "It refreshes every 15 minutes by itself. The time under its button shows the last update."},
                 {"Tap to refresh or open Win", "The round button refreshes right away. Tapping the rest of the widget opens the Win app."}};
         View mini = findViewById(R.id.mini);
@@ -327,7 +393,9 @@ public class MainActivity extends Activity {
                 {"Is my password safe?", "It's encrypted with a key kept in your phone's secure hardware and is only sent to inwi's own server, the same place the Win app sends it. Signing out removes it."},
                 {"The widget says \"Try later\"", "inwi limits how often you can sign in. Your last numbers stay on screen and the widget tries again on its next update."},
                 {"The widget says \"Sign in\"", "Your Win password changed or the session ended. Open this app and sign in again."},
-                {"The bar turned pink", "You have less than 10 GB of internet left, or less than a fifth of your plan."}};
+                {"The bar turned pink", "You have less than 10 GB of internet left, or less than a fifth of your plan."},
+                {"When do alerts come?", "Once when internet drops under 10 GB, once more under 2 GB, and once when calls drop under 10 minutes. They start again after your plan renews. Turn them off on the home screen."},
+                {"How do I update WBW?", "When a new version is out, a banner shows here and you get one notification. Download the new file and install it over the old one; you stay signed in."}};
         for (int i = 0; i < qa.length; i++) {
             LinearLayout item = new LinearLayout(this);
             item.setOrientation(LinearLayout.VERTICAL);
