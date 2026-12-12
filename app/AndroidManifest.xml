@@ -5,7 +5,7 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <queries><package android:name="ma.inwi.win"/></queries>
-    <application android:label="Soldy" android:icon="@drawable/ic_app" android:allowBackup="false"
+    <application android:label="Soldy" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" android:allowBackup="false"
         android:usesCleartextTraffic="false" android:theme="@style/AppTheme">
         <activity android:name=".MainActivity" android:label="Soldy" android:exported="true" android:windowSoftInputMode="adjustResize">
             <intent-filter>
