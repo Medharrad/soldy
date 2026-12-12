@@ -1,60 +1,103 @@
-# Inwi balance
+<p align="center">
+  <img src="docs/assets/icon.svg" width="88" alt="WBW icon">
+</p>
 
-An Android home-screen widget that shows how much **internet** and **call time** is left on a Win by inwi line, without opening the Win app.
+<h1 align="center">WBW · Win's Balance Widget</h1>
 
-- Internet left in GB, with a bar and the percentage of your plan
-- Call minutes left, with a bar
-- Updates itself every 15 minutes, plus a refresh button on the widget
-- Shows when it last updated
-- Follows the phone's light or dark theme, in Win's colours
-- Turns pink when internet runs low (under 10 GB, or under a fifth of the plan)
-- No root needed
+<p align="center">
+  Your Win by inwi internet and call minutes, live on the Android home screen.<br>
+  No more opening the app to check your balance.
+</p>
 
-> Unofficial. This project is not made by, affiliated with, or endorsed by inwi. "inwi" and "Win" are trademarks of their owners.
+<p align="center">
+  <a href="https://github.com/Medharrad/wins-balance-widget/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Medharrad/wins-balance-widget?color=952D98&label=release"></a>
+  <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-00E696">
+  <img alt="No root" src="https://img.shields.io/badge/root-not%20needed-952D98">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-1D0D21"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Medharrad/wins-balance-widget/releases/latest/download/wbw.apk"><b>⬇ Download WBW (APK)</b></a>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/widget-dark.png" width="400" alt="WBW widget on a home screen, dark theme: 52.7 GB of 60 GB internet left, 41 of 60 minutes of calls left, updated 16:49">
+  <img src="docs/screenshots/widget-light.png" width="400" alt="The same widget in the light theme">
+</p>
+
+---
+
+## What it does
+
+|  |  |
+| --- | --- |
+| **Internet left** | Gigabytes left, a bar, and the share of your plan |
+| **Calls left** | Minutes left, with a bar |
+| **Always fresh** | Updates itself every 15 minutes; the round button refreshes instantly |
+| **Last update** | The time of the last update sits under the button |
+| **Your theme** | Follows light and dark mode, in Win's mint and purple |
+| **Low warning** | The internet bar turns pink under 10 GB (or a fifth of your plan) |
+| **No root** | Sign in with the email and password you use in the Win app |
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/signin-light.png" width="200" alt="Sign-in screen, light"><br><sub>Sign in</sub></td>
+    <td align="center"><img src="docs/screenshots/home-light.png" width="200" alt="Home screen with balance, light"><br><sub>Home</sub></td>
+    <td align="center"><img src="docs/screenshots/help-light.png" width="200" alt="How it works screen, light"><br><sub>How it works</sub></td>
+    <td align="center"><img src="docs/screenshots/faq-light.png" width="200" alt="Questions, one opened, light"><br><sub>Questions</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/signin-dark.png" width="200" alt="Sign-in screen, dark"><br><sub>Sign in · dark</sub></td>
+    <td align="center"><img src="docs/screenshots/home-dark.png" width="200" alt="Home screen with balance, dark"><br><sub>Home · dark</sub></td>
+    <td align="center"><img src="docs/screenshots/help-dark.png" width="200" alt="How it works screen, dark"><br><sub>How it works · dark</sub></td>
+    <td align="center"><img src="docs/screenshots/faq-dark.png" width="200" alt="Questions, one opened, dark"><br><sub>Questions · dark</sub></td>
+  </tr>
+</table>
+
+<sub>Screenshots taken from the app running on Android 15 with a real balance.</sub>
 
 ## Install
 
-1. Download `inwi-balance.apk` from the [latest release](../../releases/latest).
-2. Open it on your phone and allow installing apps from that source when Android asks.
-3. Open **Inwi balance**, sign in with the email and password you use in the Win app.
-4. Tap the **Widget** tile (or long-press your home screen → Widgets → Inwi balance).
+1. Download [`wbw.apk`](https://github.com/Medharrad/wins-balance-widget/releases/latest/download/wbw.apk) on your phone.
+2. Open it and allow installing apps from that source when Android asks.
+3. Open **WBW** and sign in with your Win email and password.
+4. Tap the **Widget** tile, or long-press your home screen → **Widgets** → **Win's Balance Widget**.
 
-Requires Android 8.0 or newer.
-
-## How it works
-
-The app signs in to inwi's own API (`api.win.ma`) the same way the Win app does, then reads your line's balance from it.
-
-- **Sign-in keys:** inwi issues a 7-day access key and a refresh key. The app reuses the access key until it is about to expire, so it signs in roughly once a week. inwi rate-limits sign-ins, so this keeps the widget from being blocked.
-- **Your password:** stored encrypted with a key that stays in the phone's hardware keystore. It is only used to sign in again if the keys ever run out (for example after the phone was off for more than two weeks). Signing out deletes it.
-- **Updates:** a periodic background job every 15 minutes, which is the shortest interval Android allows for background work. Background jobs keep network access on recent Android versions, where normal background apps lose it.
-- **Network:** the app talks only to `api.win.ma`. No analytics, no other servers.
+Updating: install the new APK over the old one. You stay signed in.
 
 ## Widget states
 
 | Under the refresh button | Meaning |
 | --- | --- |
-| `Updated 15:30` | Last successful update |
-| `Updating` + spinner | Fetching now |
-| `Try later` | inwi is rate-limiting sign-ins; last numbers stay on screen |
-| `Offline` | No connection; last numbers stay on screen |
-| `Sign in` | The session ended; open the app and sign in again |
+| `Updated 16:49` | Last successful update |
+| spinner + `Updating` | Fetching right now |
+| `Try later` | inwi is rate-limiting sign-ins; your last numbers stay on screen |
+| `Offline` | No connection; your last numbers stay on screen |
+| `Sign in` | The session ended; open WBW and sign in again |
 
-## Build
+## Privacy and how it works
 
-Plain Java and the Android SDK command-line tools, no Gradle.
+- **One server only.** WBW talks to inwi's own API (`api.win.ma`), the same one the Win app uses. No analytics, no tracking, no other servers.
+- **Your password** is encrypted with a key that never leaves your phone's hardware keystore. It is only used to sign in again if inwi's keys run out, for example after the phone was off for two weeks. **Sign out** deletes it.
+- **Sign-in keys.** inwi issues 7-day access keys. WBW reuses the key until it is about to expire, so it signs in about once a week. inwi limits how often you can sign in; this keeps the widget from being blocked.
+- **Updates every 15 minutes** run as a background job. 15 minutes is the shortest interval Android allows, and background jobs keep network access on recent Android versions where ordinary background apps lose it.
+
+## Build from source
+
+Plain Java and the Android SDK command-line tools. No Gradle, no libraries.
 
 ```sh
-# needs: Android build-tools 36, platform android-37, a JDK
+# needs: a JDK, Android build-tools 36 and platform android-37
 cd app
-./build.sh          # writes app/build/inwi-balance.apk
+./build.sh        # → app/build/wbw.apk
 ```
 
-`build.sh` creates a local signing key (`app/debug.keystore`) on first run. Keep it: Android only installs updates signed with the same key.
+The first build creates a signing key at `app/debug.keystore`. Keep it: Android only installs updates signed with the same key. Edit the SDK paths at the top of `build.sh` if your SDK lives elsewhere.
 
-Edit the SDK paths at the top of `build.sh` if your SDK lives elsewhere.
-
-## Project layout
+<details>
+<summary><b>Project layout</b></summary>
 
 ```
 app/
@@ -66,11 +109,18 @@ app/
     Snapshot.java       last balance, cached for the widget
     BalanceWidget.java  the home-screen widget
     RefreshJob.java     15-minute and on-demand background refresh
-    MainActivity.java   sign-in, home and how-it-works screens
+    MainActivity.java   sign-in, home and how-it-works screens (animated)
   res/                  layouts, colours (values / values-night), drawables
-docs/design/            HTML mock-ups of the widget and app screens
+docs/
+  screenshots/          README images
+  design/               HTML mock-ups of the widget and app screens
 ```
+</details>
+
+## Disclaimer
+
+WBW is an independent, unofficial project. It is not made by, affiliated with, or endorsed by inwi. "inwi" and "Win" are trademarks of their respective owners.
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+[MIT](LICENSE) © 2026 Mohamed Harrad

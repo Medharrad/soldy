@@ -290,7 +290,7 @@ public class MainActivity extends Activity {
     private void buildHelp() {
         LinearLayout steps = findViewById(R.id.steps);
         String[][] st = {
-                {"Add the widget", "Tap the Widget tile on the home screen of this app, or long-press your home screen, open Widgets and pick Inwi balance."},
+                {"Add the widget", "Tap the Widget tile on the home screen of this app, or long-press your home screen, open Widgets and pick Win's Balance Widget (WBW)."},
                 {"Leave it to update", "It refreshes every 15 minutes by itself. The time under its button shows the last update."},
                 {"Tap to refresh or open Win", "The round button refreshes right away. Tapping the rest of the widget opens the Win app."}};
         View mini = findViewById(R.id.mini);
