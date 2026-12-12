@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Medharrad/soldy/releases/latest/download/soldy.apk"><b>⬇ Download Soldy (APK)</b></a>
+  <a href="https://github.com/Medharrad/soldy/releases/latest"><b>⬇ Download Soldy (APK)</b></a>
 </p>
 
 <p align="center">
@@ -79,7 +79,7 @@ Pick a style each time you add a widget, so two widgets can look different. Chan
 
 ## Install
 
-1. Download [`soldy.apk`](https://github.com/Medharrad/soldy/releases/latest/download/soldy.apk) on your phone.
+1. On your phone, open the [latest release](https://github.com/Medharrad/soldy/releases/latest) and download `soldy-<version>.apk`.
 2. Open it and allow installing apps from that source when Android asks.
 3. Open **Soldy** and sign in with your Win email and password.
 4. Tap the **Widget** tile, pick **Large** or **Small** and a style. Or long-press your home screen → **Widgets** → **Soldy**, and pick the style when it asks.
@@ -111,7 +111,7 @@ Plain Java and the Android SDK command-line tools. No Gradle, no libraries.
 ```sh
 # needs: a JDK, Android build-tools 36 and platform android-37
 cd app
-./build.sh        # → app/build/soldy.apk
+./build.sh        # → app/build/soldy-<version>.apk
 ```
 
 `VERSION=1.5.0 ./build.sh` sets the version (the version code is derived from it). The SDK is taken from `ANDROID_HOME`, or Homebrew's location on a Mac.
