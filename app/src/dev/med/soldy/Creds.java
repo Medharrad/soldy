@@ -1,4 +1,4 @@
-package dev.med.inwibalance;
+package dev.med.soldy;
 
 import android.content.Context;
 import android.content.SharedPreferences;

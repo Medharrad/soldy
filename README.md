@@ -116,7 +116,7 @@ cd app
 
 `VERSION=1.5.0 ./build.sh` sets the version (the version code is derived from it). The SDK is taken from `ANDROID_HOME`, or Homebrew's location on a Mac.
 
-The first build creates a signing key at `app/debug.keystore`. Keep it: Android only installs updates signed with the same key.
+The first build creates a signing key at `app/soldy.keystore`. Keep it: Android only installs updates signed with the same key.
 
 ### Automatic builds
 
@@ -135,7 +135,7 @@ Releases are signed with the key stored in the repository secret `KEYSTORE_B64` 
 app/
   AndroidManifest.xml
   build.sh
-  src/dev/med/inwibalance/
+  src/dev/med/soldy/
     Api.java            inwi API: sign-in, key renewal, balance
     Creds.java          encrypted password storage (Android Keystore)
     Snapshot.java       last balance, cached for the widget

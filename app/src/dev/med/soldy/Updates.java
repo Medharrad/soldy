@@ -1,4 +1,4 @@
-package dev.med.inwibalance;
+package dev.med.soldy;
 
 import android.app.Notification;
 import android.app.NotificationManager;
@@ -78,7 +78,7 @@ final class Updates {
             if (tag.startsWith("v")) tag = tag.substring(1);
             if (!tag.isEmpty()) prefs(c).edit().putString("latest", tag).putLong("at", System.currentTimeMillis()).apply();
         } catch (Exception e) {
-            android.util.Log.w("InwiBalance", "update check failed: " + e);
+            android.util.Log.w("Soldy", "update check failed: " + e);
         } finally {
             if (h != null) h.disconnect();
         }

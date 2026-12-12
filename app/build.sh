@@ -2,14 +2,14 @@
 # Build and sign the APK with the Android build tools (no Gradle).
 # Works on a Mac with Homebrew's SDK and on GitHub Actions (ANDROID_HOME).
 #   VERSION=1.4.0 ./build.sh          version name; the version code is derived from it
-#   KEYSTORE=release.keystore ...     signing key (default: debug.keystore, created if missing)
+#   KEYSTORE=release.keystore ...     signing key (default: soldy.keystore, created if missing)
 set -euo pipefail
 cd "$(dirname "$0")"
 VERSION=${VERSION:-1.4.0}
 SDK=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/opt/homebrew/share/android-commandlinetools}}
 BT=$SDK/build-tools/36.0.0
 AJ=$SDK/platforms/android-37.0/android.jar
-KEYSTORE=${KEYSTORE:-debug.keystore}
+KEYSTORE=${KEYSTORE:-soldy.keystore}
 KS_PASS=${KS_PASS:-android}
 [ -d /opt/homebrew/opt/openjdk/bin ] && export PATH=/opt/homebrew/opt/openjdk/bin:$PATH
 
