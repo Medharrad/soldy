@@ -1,8 +1,10 @@
 <p align="center">
-  <img src="docs/assets/icon.svg" width="88" alt="WBW icon">
+  <img src="docs/assets/icon.svg" width="88" alt="Soldy icon">
 </p>
 
-<h1 align="center">WBW · Win's Balance Widget</h1>
+<h1 align="center">Soldy</h1>
+
+<p align="center"><b>Balance widget for Win by inwi</b></p>
 
 <p align="center">
   Your Win by inwi internet and call minutes, live on the Android home screen.<br>
@@ -10,18 +12,18 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Medharrad/wins-balance-widget/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Medharrad/wins-balance-widget?color=952D98&label=release"></a>
+  <a href="https://github.com/Medharrad/soldy/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Medharrad/soldy?color=952D98&label=release"></a>
   <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-00E696">
   <img alt="No root" src="https://img.shields.io/badge/root-not%20needed-952D98">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-1D0D21"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Medharrad/wins-balance-widget/releases/latest/download/wbw.apk"><b>⬇ Download WBW (APK)</b></a>
+  <a href="https://github.com/Medharrad/soldy/releases/latest/download/soldy.apk"><b>⬇ Download Soldy (APK)</b></a>
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/widget-dark.png" width="400" alt="Four WBW widgets on a home screen, dark theme: Tiles (large), Win and Glance (small), Rings (large), each showing 52.7 GB of internet and 41 minutes of calls left">
+  <img src="docs/screenshots/widget-dark.png" width="400" alt="Four Soldy widgets on a home screen, dark theme: Tiles (large), Mint and Glance (small), Rings (large), each showing 52.7 GB of internet and 41 minutes of calls left">
   <img src="docs/screenshots/widget-light.png" width="400" alt="The same four widgets in the light theme">
 </p>
 
@@ -35,8 +37,8 @@
 | **Calls left** | Minutes left, with a bar |
 | **Always fresh** | Updates itself every 15 minutes; the round button refreshes instantly |
 | **Last update** | The time of the last update sits under the button |
-| **Your theme** | Follows light and dark mode, in Win's mint and purple |
-| **Five styles** | Bars, Rings, Glance, Win and Tiles, picked per widget with live previews |
+| **Your theme** | Follows light and dark mode, in mint and purple |
+| **Five styles** | Bars, Rings, Glance, Mint and Tiles, picked per widget with live previews |
 | **Two sizes** | Large 4×2, or small 2×1 with internet and a calls line |
 | **Low-balance alerts** | A notification under 10 GB, again under 2 GB, and when calls drop under 10 min |
 | **Low warning** | The internet bar turns pink under 10 GB (or a fifth of your plan) |
@@ -50,9 +52,9 @@ Pick a style each time you add a widget, so two widgets can look different. Chan
 <table>
   <tr>
     <td align="center"><img src="docs/screenshots/styles-light.png" width="200" alt="Style picker, light: Bars, Rings and Glance previews"><br><sub>Bars · Rings · Glance</sub></td>
-    <td align="center"><img src="docs/screenshots/styles2-light.png" width="200" alt="Style picker, light: Glance, Win and Tiles previews"><br><sub>Glance · Win · Tiles</sub></td>
+    <td align="center"><img src="docs/screenshots/styles2-light.png" width="200" alt="Style picker, light: Glance, Mint and Tiles previews"><br><sub>Glance · Mint · Tiles</sub></td>
     <td align="center"><img src="docs/screenshots/styles-dark.png" width="200" alt="Style picker, dark: Bars, Rings and Glance previews"><br><sub>Dark</sub></td>
-    <td align="center"><img src="docs/screenshots/styles2-dark.png" width="200" alt="Style picker, dark: Glance, Win and Tiles previews"><br><sub>Dark</sub></td>
+    <td align="center"><img src="docs/screenshots/styles2-dark.png" width="200" alt="Style picker, dark: Glance, Mint and Tiles previews"><br><sub>Dark</sub></td>
   </tr>
 </table>
 
@@ -77,13 +79,13 @@ Pick a style each time you add a widget, so two widgets can look different. Chan
 
 ## Install
 
-1. Download [`wbw.apk`](https://github.com/Medharrad/wins-balance-widget/releases/latest/download/wbw.apk) on your phone.
+1. Download [`soldy.apk`](https://github.com/Medharrad/soldy/releases/latest/download/soldy.apk) on your phone.
 2. Open it and allow installing apps from that source when Android asks.
-3. Open **WBW** and sign in with your Win email and password.
-4. Tap the **Widget** tile, pick **Large** or **Small** and a style. Or long-press your home screen → **Widgets** → **Win's Balance Widget**, and pick the style when it asks.
+3. Open **Soldy** and sign in with your Win email and password.
+4. Tap the **Widget** tile, pick **Large** or **Small** and a style. Or long-press your home screen → **Widgets** → **Soldy**, and pick the style when it asks.
 5. Allow notifications if you want low-balance alerts (you can switch them off on the home screen).
 
-Updating: WBW tells you when a new version is out. Install the new APK over the old one; you stay signed in.
+Updating: Soldy tells you when a new version is out. Install the new APK over the old one; you stay signed in.
 
 ## Widget states
 
@@ -93,13 +95,13 @@ Updating: WBW tells you when a new version is out. Install the new APK over the 
 | spinner + `Updating` | Fetching right now |
 | `Try later` | inwi is rate-limiting sign-ins; your last numbers stay on screen |
 | `Offline` | No connection; your last numbers stay on screen |
-| `Sign in` | The session ended; open WBW and sign in again |
+| `Sign in` | The session ended; open Soldy and sign in again |
 
 ## Privacy and how it works
 
-- **Two servers only.** Your balance comes from inwi's own API (`api.win.ma`), the same one the Win app uses. Once a day WBW asks GitHub's public API for the latest release number; that request carries nothing about you. No analytics, no tracking.
+- **Two servers only.** Your balance comes from inwi's own API (`api.win.ma`), the same one the Win app uses. Once a day Soldy asks GitHub's public API for the latest release number; that request carries nothing about you. No analytics, no tracking.
 - **Your password** is encrypted with a key that never leaves your phone's hardware keystore. It is only used to sign in again if inwi's keys run out, for example after the phone was off for two weeks. **Sign out** deletes it.
-- **Sign-in keys.** inwi issues 7-day access keys. WBW reuses the key until it is about to expire, so it signs in about once a week. inwi limits how often you can sign in; this keeps the widget from being blocked.
+- **Sign-in keys.** inwi issues 7-day access keys. Soldy reuses the key until it is about to expire, so it signs in about once a week. inwi limits how often you can sign in; this keeps the widget from being blocked.
 - **Updates every 15 minutes** run as a background job. 15 minutes is the shortest interval Android allows, and background jobs keep network access on recent Android versions where ordinary background apps lose it.
 
 ## Build from source
@@ -109,7 +111,7 @@ Plain Java and the Android SDK command-line tools. No Gradle, no libraries.
 ```sh
 # needs: a JDK, Android build-tools 36 and platform android-37
 cd app
-./build.sh        # → app/build/wbw.apk
+./build.sh        # → app/build/soldy.apk
 ```
 
 `VERSION=1.5.0 ./build.sh` sets the version (the version code is derived from it). The SDK is taken from `ANDROID_HOME`, or Homebrew's location on a Mac.
@@ -155,7 +157,7 @@ docs/
 
 ## Disclaimer
 
-WBW is an independent, unofficial project. It is not made by, affiliated with, or endorsed by inwi. "inwi" and "Win" are trademarks of their respective owners.
+Soldy is an independent, unofficial project. It is not made by, affiliated with, or endorsed by inwi. "inwi" and "Win" are trademarks of their respective owners.
 
 ## License
 

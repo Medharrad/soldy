@@ -23,7 +23,7 @@
             </LinearLayout>
             <LinearLayout android:id="@+id/gate" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
                 <TextView android:shadowColor="@color/shadow" android:shadowRadius="4" android:shadowDy="1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/fg" android:textSize="14sp" android:textStyle="bold" android:text="Sign in to Win"/>
-                <TextView android:shadowColor="@color/shadow" android:shadowRadius="4" android:shadowDy="1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/sub" android:textSize="11sp" android:text="Tap to open WBW"/>
+                <TextView android:shadowColor="@color/shadow" android:shadowRadius="4" android:shadowDy="1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/sub" android:textSize="11sp" android:text="Tap to open Soldy"/>
             </LinearLayout>
         </FrameLayout>
         <FrameLayout android:layout_width="44dp" android:layout_height="44dp" android:layout_marginStart="6dp">

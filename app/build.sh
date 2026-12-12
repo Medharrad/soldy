@@ -26,7 +26,7 @@ javac --release 17 -Xlint:-options -d build/classes -cp "$AJ" $(find src build/g
 "$BT/zipalign" -f 4 build/base.apk build/aligned.apk
 if [ ! -f "$KEYSTORE" ]; then
   keytool -genkeypair -keystore "$KEYSTORE" -storepass "$KS_PASS" -keypass "$KS_PASS" -alias key -keyalg RSA -keysize 2048 \
-    -validity 10000 -dname "CN=WBW" >/dev/null 2>&1
+    -validity 10000 -dname "CN=Soldy" >/dev/null 2>&1
 fi
-"$BT/apksigner" sign --ks "$KEYSTORE" --ks-pass "pass:$KS_PASS" --key-pass "pass:$KS_PASS" --out build/wbw.apk build/aligned.apk
-echo "WBW $VERSION (code $CODE): $(ls -l build/wbw.apk | awk '{print $5}') bytes"
+"$BT/apksigner" sign --ks "$KEYSTORE" --ks-pass "pass:$KS_PASS" --key-pass "pass:$KS_PASS" --out build/soldy.apk build/aligned.apk
+echo "Soldy $VERSION (code $CODE): $(ls -l build/soldy.apk | awk '{print $5}') bytes"

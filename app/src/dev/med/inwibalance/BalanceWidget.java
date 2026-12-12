@@ -80,12 +80,12 @@ public class BalanceWidget extends AppWidgetProvider {
 
     // ---- styles ---------------------------------------------------------------------------
 
-    static final String[] STYLE_NAMES = {"Bars", "Rings", "Glance", "Win", "Tiles"};
+    static final String[] STYLE_NAMES = {"Bars", "Rings", "Glance", "Mint", "Tiles"};
     static final String[] STYLE_INFO = {
             "Both numbers with their plan totals and a bar each.",
             "Two round gauges with the number in the middle.",
             "No card: a big number straight on your wallpaper.",
-            "A solid card in Win's colours: mint in light mode, purple in dark.",
+            "A solid card: mint in light mode, purple in dark.",
             "Internet and calls as two separate tiles."};
     static final int[] BIG = {R.layout.widget, R.layout.widget_rings, R.layout.widget_glance, R.layout.widget_win, R.layout.widget_tiles};
     static final int[] SMALL = {R.layout.widget_small, R.layout.widget_small_rings, R.layout.widget_small_glance, R.layout.widget_small_win, R.layout.widget_small_tiles};

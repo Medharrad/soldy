@@ -90,7 +90,7 @@ final class Alerts {
         NotificationChannel low = new NotificationChannel(CH_LOW, "Low balance", NotificationManager.IMPORTANCE_DEFAULT);
         low.setDescription("When internet or call minutes run low");
         NotificationChannel up = new NotificationChannel(CH_UPDATE, "App updates", NotificationManager.IMPORTANCE_LOW);
-        up.setDescription("When a new version of WBW is out");
+        up.setDescription("When a new version of Soldy is out");
         nm.createNotificationChannel(low);
         nm.createNotificationChannel(up);
     }

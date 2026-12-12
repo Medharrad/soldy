@@ -70,7 +70,7 @@ public class MainActivity extends Activity {
         findViewById(R.id.alerts_row).setOnClickListener(v -> toggleAlerts());
         findViewById(R.id.update_btn).setOnClickListener(v ->
                 startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(Updates.PAGE))));
-        ((TextView) findViewById(R.id.version)).setText("WBW " + Updates.current(this));
+        ((TextView) findViewById(R.id.version)).setText("Soldy " + Updates.current(this));
         Alerts.channels(this);
         findViewById(R.id.signout).setOnClickListener(v -> {
             Api.signOut(this);
@@ -123,7 +123,7 @@ public class MainActivity extends Activity {
         boolean fromSwitch = Alerts.prefs(this).getBoolean("fromSwitch", false);
         if (!granted && fromSwitch && android.os.Build.VERSION.SDK_INT >= 33
                 && !shouldShowRequestPermissionRationale(android.Manifest.permission.POST_NOTIFICATIONS)) {
-            // Android won't ask again: send them to WBW's notification settings.
+            // Android won't ask again: send them to Soldy's notification settings.
             startActivity(new android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                     .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, getPackageName()));
         }
@@ -138,7 +138,7 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> {
                 View b = findViewById(R.id.update_banner);
                 if (v == null) { b.setVisibility(View.GONE); return; }
-                ((TextView) findViewById(R.id.update_txt)).setText("WBW " + v + " is out. You have " + Updates.current(this) + ".");
+                ((TextView) findViewById(R.id.update_txt)).setText("Soldy " + v + " is out. You have " + Updates.current(this) + ".");
                 if (b.getVisibility() == View.VISIBLE) return;
                 b.setAlpha(0f); b.setTranslationY(-dp(8)); b.setVisibility(View.VISIBLE);
                 b.animate().alpha(1f).translationY(0).setDuration(260).setInterpolator(decel).start();
@@ -350,7 +350,7 @@ public class MainActivity extends Activity {
     private void buildHelp() {
         LinearLayout steps = findViewById(R.id.steps);
         String[][] st = {
-                {"Add the widget", "Tap the Widget tile in this app, pick Large (4×2) or Small (2×1) and one of five styles. Or long-press your home screen, open Widgets and pick Win's Balance Widget."},
+                {"Add the widget", "Tap the Widget tile in this app, pick Large (4×2) or Small (2×1) and one of five styles. Or long-press your home screen, open Widgets and pick Soldy."},
                 {"Leave it to update", "It refreshes every 15 minutes by itself. The time under its button shows the last update."},
                 {"Tap to refresh or open Win", "The round button refreshes right away. Tapping the rest of the widget opens the Win app."}};
         View mini = findViewById(R.id.mini);
@@ -390,7 +390,7 @@ public class MainActivity extends Activity {
                 {"The bar turned pink", "You have less than 10 GB of internet left, or less than a fifth of your plan."},
                 {"When do alerts come?", "Once when internet drops under 10 GB, once more under 2 GB, and once when calls drop under 10 minutes. They start again after your plan renews. Turn them off on the home screen."},
                 {"How do I change a widget's style?", "Tap the Widget tile here and pick the widget under On your home screen. On many launchers you can also long-press the widget and open its settings."},
-                {"How do I update WBW?", "When a new version is out, a banner shows here and you get one notification. Download the new file and install it over the old one; you stay signed in."}};
+                {"How do I update Soldy?", "When a new version is out, a banner shows here and you get one notification. Download the new file and install it over the old one; you stay signed in."}};
         for (int i = 0; i < qa.length; i++) {
             LinearLayout item = new LinearLayout(this);
             item.setOrientation(LinearLayout.VERTICAL);

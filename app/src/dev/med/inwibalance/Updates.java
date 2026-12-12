@@ -17,7 +17,7 @@ import java.net.URL;
 
 /** Checks GitHub for a newer release, at most every few hours. Nothing is sent but the request itself. */
 final class Updates {
-    static final String REPO = "Medharrad/wins-balance-widget";
+    static final String REPO = "Medharrad/soldy";
     static final String PAGE = "https://github.com/" + REPO + "/releases/latest";
     private static final long APP_EVERY = 6 * 3600_000L, JOB_EVERY = 24 * 3600_000L;
     private static final int ID = 20;
@@ -54,7 +54,7 @@ final class Updates {
         Notification n = new Notification.Builder(c, Alerts.CH_UPDATE)
                 .setSmallIcon(R.drawable.ic_stat)
                 .setColor(c.getColor(R.color.data))
-                .setContentTitle("WBW " + v + " is available")
+                .setContentTitle("Soldy " + v + " is available")
                 .setContentText("Tap to download it from GitHub.")
                 .setContentIntent(pi)
                 .setAutoCancel(true)
@@ -68,7 +68,7 @@ final class Updates {
             h = (HttpURLConnection) new URL("https://api.github.com/repos/" + REPO + "/releases/latest").openConnection();
             h.setConnectTimeout(10_000); h.setReadTimeout(10_000);
             h.setRequestProperty("Accept", "application/vnd.github+json");
-            h.setRequestProperty("User-Agent", "WBW/" + current(c));
+            h.setRequestProperty("User-Agent", "Soldy/" + current(c));
             if (h.getResponseCode() != 200) return;
             InputStream in = h.getInputStream();
             ByteArrayOutputStream out = new ByteArrayOutputStream();

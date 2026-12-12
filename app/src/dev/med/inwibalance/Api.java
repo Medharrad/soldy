@@ -15,7 +15,7 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.Iterator;
 
-/** Talks to Win's own API (api.win.ma) on the user's behalf. Nothing else leaves the phone. */
+/** Talks to inwi's own API (api.win.ma) on the user's behalf. Nothing else leaves the phone. */
 final class Api {
     static final class AuthException extends Exception { AuthException(String m) { super(m); } }
     static final class NetException extends Exception { NetException(String m) { super(m); } }
