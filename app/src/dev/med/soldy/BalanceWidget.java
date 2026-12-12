@@ -1,4 +1,4 @@
-package dev.med.inwibalance;
+package dev.med.soldy;
 
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
@@ -15,8 +15,8 @@ import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 public class BalanceWidget extends AppWidgetProvider {
-    static final String ACTION_REFRESH = "dev.med.inwibalance.REFRESH";
-    static final String ACTION_STYLE = "dev.med.inwibalance.STYLE";
+    static final String ACTION_REFRESH = "dev.med.soldy.REFRESH";
+    static final String ACTION_STYLE = "dev.med.soldy.STYLE";
     private static final AtomicBoolean RUNNING = new AtomicBoolean(false);
 
     enum State { OK, BUSY, OFFLINE, LIMITED, AUTH }
@@ -64,12 +64,12 @@ public class BalanceWidget extends AppWidgetProvider {
             if (left > 0) try { Thread.sleep(left); } catch (InterruptedException ignored) { }
             st = State.OK;
             draw(ctx, st, s);
-            try { Alerts.check(ctx, s); } catch (Throwable t) { android.util.Log.w("InwiBalance", "alert failed: " + t); }
+            try { Alerts.check(ctx, s); } catch (Throwable t) { android.util.Log.w("Soldy", "alert failed: " + t); }
         } catch (Api.AuthException e) {
             st = State.AUTH;
             draw(ctx, st, Snapshot.load(Api.prefs(ctx)));
         } catch (Throwable t) {
-            android.util.Log.w("InwiBalance", "fetch failed: " + t);
+            android.util.Log.w("Soldy", "fetch failed: " + t);
             st = String.valueOf(t.getMessage()).endsWith("429") ? State.LIMITED : State.OFFLINE;
             draw(ctx, st, Snapshot.load(Api.prefs(ctx)));
         } finally {

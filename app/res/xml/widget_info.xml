@@ -7,6 +7,6 @@
     android:updatePeriodMillis="0"
     android:initialLayout="@layout/widget" android:previewLayout="@layout/widget"
     android:description="@string/widget_desc"
-    android:configure="dev.med.inwibalance.StyleActivity"
+    android:configure="dev.med.soldy.StyleActivity"
     android:widgetFeatures="reconfigurable"
     android:widgetCategory="home_screen"/>

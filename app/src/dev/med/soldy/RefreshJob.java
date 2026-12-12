@@ -1,4 +1,4 @@
-package dev.med.inwibalance;
+package dev.med.soldy;
 
 import android.app.job.JobInfo;
 import android.app.job.JobParameters;

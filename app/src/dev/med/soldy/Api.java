@@ -1,4 +1,4 @@
-package dev.med.inwibalance;
+package dev.med.soldy;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -156,7 +156,7 @@ final class Api {
             c.setRequestProperty("Channel", "android");
             c.setRequestProperty("Accept-Language", "fr");
             c.setRequestProperty("Accept", "application/json");
-            c.setRequestProperty("User-Agent", "InwiBalanceWidget/1.1");
+            c.setRequestProperty("User-Agent", "Soldy (Android)");
             if (bearer != null) c.setRequestProperty("Authorization", "Bearer " + bearer);
             if (body != null) {
                 c.setDoOutput(true);
@@ -167,7 +167,7 @@ final class Api {
             r.code = c.getResponseCode();
             InputStream in = r.code >= 400 ? c.getErrorStream() : c.getInputStream();
             r.body = in == null ? "" : readAll(in);
-            android.util.Log.i("InwiBalance", method + " " + path.replaceAll("/[0-9A-Za-z]{15,}", "/<id>") + " -> " + r.code);
+            android.util.Log.i("Soldy", method + " " + path.replaceAll("/[0-9A-Za-z]{15,}", "/<id>") + " -> " + r.code);
             return r;
         } catch (java.io.IOException e) { throw new NetException(e.getClass().getSimpleName());
         } finally { if (c != null) c.disconnect(); }
